@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0.0",
+  "notes": "Model-agnostic manufacturer archive discovery manifest. Agent 1 uses these entry points plus dynamic HTML link/PDF/ZIP discovery and Newsroom search rather than hard-coding model logic in Python.",
+  "models": {
+    "982-718-cayman-gt4": {
+      "episode_default": 1,
+      "documentary_title_template": "Porsche 718 Cayman GT4 — The Complete Engineering Story",
+      "launch_date": "2019-06-18",
+      "press_kit_date": "2019-07-05",
+      "pdk_update_date": "2020-09-01",
+      "primary_entry_urls": [
+        {
+          "url": "https://newsroom.porsche.com/en/press-kits/718-spyder-cayman-gt4.html",
+          "source_type": "press_kit_hub",
+          "priority_rank": 2,
+          "title": "Porsche 718 Spyder & 718 Cayman GT4 Press Kit Hub (July 2019)",
+          "publication_date": "2019-07-05"
+        },
+        {
+          "url": "https://newsroom.porsche.com/dam/jcr:d6a96dde-523e-40a5-8811-7404fd0e0c03/PI20190618e_New%20top%20sports%20cars%20with%20naturally%20aspirated%20engines%20The%20Porsche%20718%20Spyder%20and%20718%20Cayman%20GT4.pdf",
+          "source_type": "press_release_pdf",
+          "priority_rank": 1,
+          "title": "June 2019 Launch Press Release — Porsche 718 Spyder and 718 Cayman GT4",
+          "publication_date": "2019-06-18"
+        },
+        {
+          "url": "https://christophorus.porsche.com/dam/jcr:2ca101b9-8e3d-4d0e-a12a-d5acf8d5a329/PAG-718-spyder-cayman-gt4-Fahrveranstaltung_V6.pdf",
+          "source_type": "press_kit_pdf",
+          "priority_rank": 3,
+          "title": "Porsche 718 Spyder & 718 Cayman GT4 International Driving Event Press Kit (V6)",
+          "publication_date": "2019-07-05"
+        },
+        {
+          "url": "https://newsroom.porsche.com/dam/jcr:9d46f6de-fbb6-42d8-b474-7295ec4e7e96/PAG_718_Cayman_GT4_EN.pdf",
+          "source_type": "tech_spec_pdf",
+          "priority_rank": 4,
+          "title": "Technical Specifications — Porsche 718 Cayman GT4 (6-Speed Manual)",
+          "publication_date": "2019-07-05"
+        },
+        {
+          "url": "https://newsroom.porsche.com/dam/jcr:c3c85a80-ec8c-4621-b26c-bd857871e973/PAG_718_Cayman_GT4_PDK_EN.pdf",
+          "source_type": "tech_update_pdf",
+          "priority_rank": 9,
+          "title": "Technical Specifications — Porsche 718 Cayman GT4 (7-Speed PDK Update)",
+          "publication_date": "2020-09-01"
+        },
+        {
+          "url": "https://newsroom.porsche.com/en/2019/products/porsche-718-cayman-gt4-sports-cup-edition-18892.html",
+          "source_type": "press_release_html",
+          "priority_rank": 9,
+          "title": "Porsche 718 Cayman GT4 Sports Cup Edition Announcement (Oct 2019)",
+          "publication_date": "2019-10-12"
+        },
+        {
+          "url": "https://newsroom.porsche.com/en_US/media-resources/press-kits.html",
+          "source_type": "press_kit_index",
+          "priority_rank": 3,
+          "title": "Porsche Newsroom Press Kits Index",
+          "publication_date": "2019-07-12"
+        }
+      ],
+      "exclude_keywords": [
+        "gt4 rs",
+        "gt4-rs",
+        "gt4_rs",
+        "gt4rs",
+        "clubsport competition",
+        "e-performance",
+        "eperformance",
+        "981",
+        "718 spyder",
+        "718-spyder",
+        "718_spyder"
+      ],
+      "include_keywords": [
+        "718 cayman gt4",
+        "cayman gt4",
+        "982",
+        "gt4",
+        "knockhill",
+        "technische-grafiken",
+        "technical"
+      ]
+    },
+    "981-cayman-gt4": {
+      "episode_default": 2,
+      "documentary_title_template": "Porsche Cayman GT4 (981) — The First Mid-Engined GT Road Car",
+      "launch_date": "2015-02-04",
+      "press_kit_date": "2015-02-04",
+      "primary_entry_urls": [
+        {
+          "url": "https://newsroom.porsche.com/en/products/the-new-porsche-cayman-gt4-2015.html",
+          "source_type": "press_release_html",
+          "priority_rank": 2,
+          "title": "The New Porsche Cayman GT4 (981) Launch — February 2015",
+          "publication_date": "2015-02-04"
+        },
+        {
+          "url": "https://newsroom.porsche.com/en/products/geneva-international-motor-show-porsche-cayman-gt4-911-gt3-rs-10052.html",
+          "source_type": "press_release_html",
+          "priority_rank": 3,
+          "title": "Geneva Motor Show Debut — Porsche Cayman GT4 (981)",
+          "publication_date": "2015-03-03"
+        }
+      ],
+      "exclude_keywords": [
+        "gt4 rs",
+        "gt4-rs",
+        "718 cayman gt4",
+        "e-performance"
+      ],
+      "include_keywords": [
+        "cayman gt4",
+        "981",
+        "3.8",
+        "385 hp"
+      ]
+    },
+    "992-1-gt3": {
+      "episode_default": 2,
+      "documentary_title_template": "Porsche 911 GT3 (992.1) — Double-Wishbone Motorsport Aerodynamics",
+      "launch_date": "2021-02-16",
+      "press_kit_date": "2021-02-17",
+      "primary_entry_urls": [
+        {
+          "url": "https://newsroom.porsche.com/dam/jcr:fb50dab0-0b3d-4b2d-b4d7-70e42fc381cf/PAG_992_GT3_EN_EmpCo-Discl.pdf",
+          "source_type": "press_kit_pdf",
+          "priority_rank": 2,
+          "title": "The New Porsche 911 GT3 (992) Press Kit PDF",
+          "publication_date": "2021-02-17"
+        },
+        {
+          "url": "https://newsroom.porsche.com/dam/jcr:f9dec244-17ac-4565-a3e6-b8ad319f3f9f/210217_911_GT3_type992_World_Premiere_PR.pdf",
+          "source_type": "press_release_pdf",
+          "priority_rank": 1,
+          "title": "World Premiere Press Release — Porsche 911 GT3 (Type 992)",
+          "publication_date": "2021-02-17"
+        },
+        {
+          "url": "https://newsroom.porsche.com/en/2021/products/porsche-911-gt3-technical-fine-tuning-performance-enhancement-24111.html",
+          "source_type": "press_release_html",
+          "priority_rank": 3,
+          "title": "Porsche 911 GT3 — Technical Fine-Tuning & Wind Tunnel Development",
+          "publication_date": "2021-04-07"
+        }
+      ],
+      "exclude_keywords": [
+        "gt3 rs",
+        "gt3-rs",
+        "991",
+        "997",
+        "996"
+      ],
+      "include_keywords": [
+        "911 gt3",
+        "992",
+        "510 ps",
+        "double-wishbone"
+      ]
+    }
+  }
+}

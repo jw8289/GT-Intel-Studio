@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+npm-debug.log*
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Studio runtime data, downloaded press media, caches & rendered video outputs
+data/studio.db*
+data/sources/
+data/assets/
+data/cache/
+data/models/
+output/**/_work/
+output/GT-Intel-Factory-Archive/**/*.mp4
+output/GT-Intel-Factory-Archive/**/*.wav
+output/GT-Intel-Factory-Archive/**/*.png
+output/GT-Intel-Factory-Archive/**/*.jpg
+!output/GT-Intel-Factory-Archive/**/qa-report.html
+!output/GT-Intel-Factory-Archive/**/production-report.json
+!output/GT-Intel-Factory-Archive/**/technical-facts.json
+!output/GT-Intel-Factory-Archive/**/source-register.json
+!output/GT-Intel-Factory-Archive/**/asset-manifest.json
+!output/GT-Intel-Factory-Archive/**/storyboard.json
+!output/GT-Intel-Factory-Archive/**/transcript.md
+!output/GT-Intel-Factory-Archive/**/subtitles.srt
+!output/GT-Intel-Factory-Archive/**/subtitles.vtt
+!output/GT-Intel-Factory-Archive/**/chapters.txt
+!output/GT-Intel-Factory-Archive/**/credits.txt
+!output/GT-Intel-Factory-Archive/**/youtube-description.md
+!output/GT-Intel-Factory-Archive/**/technical-fact-sheet.md
+
+# Playwright & test reports
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db

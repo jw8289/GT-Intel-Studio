@@ -1,0 +1,51 @@
+[
+  {
+    "category": "development",
+    "fact_key": "992_gt3_launch",
+    "claim_template": "Unveiled in February 2021, the 992-generation Porsche 911 GT3 transferred double-wishbone front axle kinematics and swan-neck rear aerodynamics directly from the 911 RSR race car.",
+    "value_text": "February 2021 (Type 992)",
+    "model_year": 2021,
+    "transmission_variant": "manual_6",
+    "patterns": ["911 GT3|double-wishbone|911 RSR"]
+  },
+  {
+    "category": "engine",
+    "fact_key": "992_gt3_engine_510ps",
+    "claim_template": "The 4.0-litre naturally aspirated flat-six produces 375 kW (510 PS) at 8,400 rpm, revs to 9,000 rpm, generates 470 Nm of torque and uses six individual throttle bodies alongside dry-sump lubrication.",
+    "value_numeric": 510.0,
+    "value_text": "375 kW (510 PS) @ 8,400 rpm; 470 Nm; 9,000 rpm limit",
+    "unit": "PS",
+    "model_year": 2021,
+    "transmission_variant": "manual_6",
+    "patterns": ["375\\s*kW\\s*\\(510\\s*PS\\).*8,400\\s*rpm.*9,000\\s*rpm"]
+  },
+  {
+    "category": "transmission",
+    "fact_key": "992_gt3_manual_vs_pdk_weight",
+    "claim_template": "Offered with either a seven-speed PDK or a six-speed GT sports manual gearbox weighing 17 kg less, unladen weight stands at 1,418 kg with manual transmission and 1,435 kg with PDK.",
+    "value_numeric": 1418.0,
+    "value_text": "1,418 kg manual / 1,435 kg PDK",
+    "unit": "kg",
+    "model_year": 2021,
+    "transmission_variant": "manual_6",
+    "patterns": ["1,418\\s*kg.*1,435\\s*kg"]
+  },
+  {
+    "category": "aerodynamics",
+    "fact_key": "992_gt3_downforce",
+    "claim_template": "With a four-position adjustable front diffuser and swan-neck rear wing, the 992 911 GT3 produces 50 per cent more downforce at 200 km/h in standard delivery trim and over 150 per cent more in maximum track configuration.",
+    "value_text": "+50% downforce standard / >150% max track setting @ 200 km/h",
+    "model_year": 2021,
+    "transmission_variant": "manual_6",
+    "patterns": ["50 per cent more downforce.*150 per cent"]
+  },
+  {
+    "category": "chassis",
+    "fact_key": "992_gt3_pasm_20mm",
+    "claim_template": "Sport-tuned PASM variable damping lowers the 992 911 GT3 by 20 mm relative to the 911 Carrera, while stainless-steel sports exhaust saves roughly 10 kg despite dual gasoline particulate filters.",
+    "value_text": "-20 mm PASM; -10 kg stainless sports exhaust with dual GPFs",
+    "model_year": 2021,
+    "transmission_variant": "manual_6",
+    "patterns": ["20 mm-lower ride height.*10 kg"]
+  }
+]

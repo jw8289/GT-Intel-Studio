@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "budget_currency": "GBP",
+  "max_api_spend_gbp": 0.0,
+  "max_api_calls_per_job": 0,
+  "max_generation_credits": 0,
+  "allow_paid_video_generation": false,
+  "allow_external_llm": false,
+  "max_concurrent_render_workers": 2,
+  "max_disk_usage_gb": 40.0,
+  "max_production_retries": 3,
+  "max_render_duration_minutes": 120,
+  "max_single_download_mb": 500,
+  "allowed_source_domains": [
+    "newsroom.porsche.com",
+    "christophorus.porsche.com",
+    "press.porsche.co.uk",
+    "media.porsche.com"
+  ],
+  "allowed_media_extensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".tif",
+    ".tiff",
+    ".svg",
+    ".pdf",
+    ".zip",
+    ".mp4",
+    ".mov",
+    ".wav"
+  ],
+  "default_fps": 25,
+  "loudness_target_lufs": -14.0,
+  "true_peak_max_dbtp": -1.5,
+  "video_engine": "ffmpeg_chromium"
+}

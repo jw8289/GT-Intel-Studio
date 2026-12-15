@@ -1,0 +1,404 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Porsche 718 Cayman GT4 — The Complete Engineering Story",
+  "series": "GT Intel Factory Archive",
+  "episode_number": 1,
+  "variant_slug": "982-718-cayman-gt4",
+  "total_scenes": 7,
+  "estimated_total_duration_sec": 88.16,
+  "scenes": [
+    {
+      "scene_id": "scn_02_001",
+      "chapter_number": 2,
+      "chapter_title": "The Naturally Aspirated Engine",
+      "is_chapter_opening": true,
+      "start_sec": 0.0,
+      "end_sec": 18.726,
+      "estimated_duration_sec": 16.71,
+      "narration": "At the centre of the 718 Cayman GT4 sits a 3,995 cubic centimetre naturally aspirated six-cylinder boxer engine derived from the same 9A2 Evo architecture as the twin-turbocharged units in the 992-series 911 Carrera.",
+      "paragraph_id": "ch02_p01",
+      "fact_ids": [
+        "fact-86a49574cb",
+        "fact-b98615b480",
+        "fact-6efd4ed180",
+        "fact-5bc3169fab"
+      ],
+      "source_ids": [
+        "src-142976eb26",
+        "src-56af303c73"
+      ],
+      "source_citations": [
+        "Press Kit — Engine and performance",
+        "Technical Specifications — Porsche 718 Cayman GT4 (6-Speed Manual) (p. 1)"
+      ],
+      "model_year": 2019,
+      "transmission_variant": "manual_6",
+      "technical_subject": "engine_architecture",
+      "asset_ids": [
+        "ast-706bf29c851b"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/982-718-cayman-gt4/P19_0440_a3_rgb_da332106.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-b20d9d500fb1",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/982-718-cayman-gt4/P19_0549_a3_rgb_42c6d208.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": null,
+      "graphic_overlays": {
+        "show_chapter_plate": true,
+        "show_lower_third_citation": true,
+        "citation_text": "Press Kit — Engine and performance",
+        "badge_text": "2019 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [
+        {
+          "label": "Engine Family",
+          "value": "9A2 Evo (992 Carrera base)"
+        },
+        {
+          "label": "Displacement",
+          "value": "3,995 cc"
+        },
+        {
+          "label": "Bore × Stroke",
+          "value": "102.0 × 81.5 mm"
+        },
+        {
+          "label": "Compression Ratio",
+          "value": "13.0 : 1"
+        },
+        {
+          "label": "Peak Output",
+          "value": "420 PS (309 kW) @ 7,600 rpm"
+        }
+      ],
+      "animation_instructions": "Deterministic static_hold at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "fade_in_0.6s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 18.726
+    },
+    {
+      "scene_id": "scn_02_002",
+      "chapter_number": 2,
+      "chapter_title": "The Naturally Aspirated Engine",
+      "is_chapter_opening": false,
+      "start_sec": 18.726,
+      "end_sec": 31.955,
+      "estimated_duration_sec": 12.53,
+      "narration": "By enlarging the bore to 102.0 millimetres and lengthening the stroke to 81.5 millimetres, engineers achieved a 13.0 to 1 compression ratio without forced induction.",
+      "paragraph_id": "ch02_p01",
+      "fact_ids": [
+        "fact-86a49574cb",
+        "fact-b98615b480",
+        "fact-6efd4ed180",
+        "fact-5bc3169fab"
+      ],
+      "source_ids": [
+        "src-142976eb26",
+        "src-56af303c73"
+      ],
+      "source_citations": [
+        "Press Kit — Engine and performance",
+        "Technical Specifications — Porsche 718 Cayman GT4 (6-Speed Manual) (p. 1)"
+      ],
+      "model_year": 2019,
+      "transmission_variant": "manual_6",
+      "technical_subject": "engine_architecture",
+      "asset_ids": [
+        "ast-f5f7aa2a4f6a"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/982-718-cayman-gt4/P19_0567_a3_rgb_a7d98e40.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-b20d9d500fb1",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/982-718-cayman-gt4/P19_0549_a3_rgb_42c6d208.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": null,
+      "graphic_overlays": {
+        "show_chapter_plate": false,
+        "show_lower_third_citation": true,
+        "citation_text": "Press Kit — Engine and performance",
+        "badge_text": "2019 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic static_hold at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 13.229
+    },
+    {
+      "scene_id": "scn_02_003",
+      "chapter_number": 2,
+      "chapter_title": "The Naturally Aspirated Engine",
+      "is_chapter_opening": false,
+      "start_sec": 31.955,
+      "end_sec": 50.03,
+      "estimated_duration_sec": 15.78,
+      "narration": "Peak output rises to 309 kilowatts, or 420 PS and 414 brake horsepower, at 7,600 rpm, equating to 105.1 PS per litre and 35 PS more than the outgoing 3.8-litre 981 GT4.",
+      "paragraph_id": "ch02_p01",
+      "fact_ids": [
+        "fact-86a49574cb",
+        "fact-b98615b480",
+        "fact-6efd4ed180",
+        "fact-5bc3169fab"
+      ],
+      "source_ids": [
+        "src-142976eb26",
+        "src-56af303c73"
+      ],
+      "source_citations": [
+        "Press Kit — Engine and performance",
+        "Technical Specifications — Porsche 718 Cayman GT4 (6-Speed Manual) (p. 1)"
+      ],
+      "model_year": 2019,
+      "transmission_variant": "manual_6",
+      "technical_subject": "engine_architecture",
+      "asset_ids": [
+        "ast-706bf29c851b"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/982-718-cayman-gt4/P19_0440_a3_rgb_da332106.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-b20d9d500fb1",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/982-718-cayman-gt4/P19_0549_a3_rgb_42c6d208.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": null,
+      "graphic_overlays": {
+        "show_chapter_plate": false,
+        "show_lower_third_citation": true,
+        "citation_text": "Press Kit — Engine and performance",
+        "badge_text": "2019 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic static_hold at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 18.075
+    },
+    {
+      "scene_id": "scn_02_004",
+      "chapter_number": 2,
+      "chapter_title": "The Naturally Aspirated Engine",
+      "is_chapter_opening": false,
+      "start_sec": 50.03,
+      "end_sec": 64.996,
+      "estimated_duration_sec": 14.39,
+      "narration": "Maximum engine speed climbs by 200 rpm to an 8,000 rpm cutoff, while the six-speed manual model delivers a broad plateau of 420 Newton-metres between 5,000 and 6,800 rpm.",
+      "paragraph_id": "ch02_p02",
+      "fact_ids": [
+        "fact-2525022206",
+        "fact-220256ad8b",
+        "fact-cbf7780c9a"
+      ],
+      "source_ids": [
+        "src-027a7a98b1",
+        "src-2c80183a42",
+        "src-56af303c73"
+      ],
+      "source_citations": [
+        "June 2019 Launch Press Release — Porsche 718 Spyder and 718 Cayman GT4 (p. 2)",
+        "Porsche 718 Spyder & 718 Cayman GT4 International Driving Event Press Kit (V6) (p. 8)",
+        "Technical Specifications — Porsche 718 Cayman GT4 (6-Speed Manual) (p. 1)"
+      ],
+      "model_year": 2019,
+      "transmission_variant": "manual_6",
+      "technical_subject": "engine_architecture",
+      "asset_ids": [
+        "ast-f5f7aa2a4f6a"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/982-718-cayman-gt4/P19_0567_a3_rgb_a7d98e40.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-b20d9d500fb1",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/982-718-cayman-gt4/P19_0549_a3_rgb_42c6d208.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": "power_torque_curve",
+      "graphic_overlays": {
+        "show_chapter_plate": false,
+        "show_lower_third_citation": true,
+        "citation_text": "June 2019 Launch Press Release — Porsche 718 Spyder and 718 Cayman GT4 (p. 2)",
+        "badge_text": "2019 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [
+        {
+          "label": "Manual Torque",
+          "value": "420 Nm (5,000–6,800 rpm)"
+        },
+        {
+          "label": "Max Engine Speed",
+          "value": "8,000 rpm"
+        },
+        {
+          "label": "Fuel Injection",
+          "value": "Piezo (up to 5 pulses)"
+        },
+        {
+          "label": "Part-Load Tech",
+          "value": "Adaptive Cylinder Control"
+        }
+      ],
+      "animation_instructions": "Deterministic power_torque_curve at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 14.966
+    },
+    {
+      "scene_id": "scn_02_005",
+      "chapter_number": 2,
+      "chapter_title": "The Naturally Aspirated Engine",
+      "is_chapter_opening": false,
+      "start_sec": 64.996,
+      "end_sec": 69.981,
+      "estimated_duration_sec": 4.62,
+      "narration": "Meeting modern particulate limits required two critical innovations.",
+      "paragraph_id": "ch02_p02",
+      "fact_ids": [
+        "fact-2525022206",
+        "fact-220256ad8b",
+        "fact-cbf7780c9a"
+      ],
+      "source_ids": [
+        "src-027a7a98b1",
+        "src-2c80183a42",
+        "src-56af303c73"
+      ],
+      "source_citations": [
+        "June 2019 Launch Press Release — Porsche 718 Spyder and 718 Cayman GT4 (p. 2)",
+        "Porsche 718 Spyder & 718 Cayman GT4 International Driving Event Press Kit (V6) (p. 8)",
+        "Technical Specifications — Porsche 718 Cayman GT4 (6-Speed Manual) (p. 1)"
+      ],
+      "model_year": 2019,
+      "transmission_variant": "manual_6",
+      "technical_subject": "engine_architecture",
+      "asset_ids": [
+        "ast-706bf29c851b"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/982-718-cayman-gt4/P19_0440_a3_rgb_da332106.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-b20d9d500fb1",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/982-718-cayman-gt4/P19_0549_a3_rgb_42c6d208.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": null,
+      "graphic_overlays": {
+        "show_chapter_plate": false,
+        "show_lower_third_citation": true,
+        "citation_text": "June 2019 Launch Press Release — Porsche 718 Spyder and 718 Cayman GT4 (p. 2)",
+        "badge_text": "2019 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic static_hold at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 4.985
+    },
+    {
+      "scene_id": "scn_02_006",
+      "chapter_number": 2,
+      "chapter_title": "The Naturally Aspirated Engine",
+      "is_chapter_opening": false,
+      "start_sec": 69.981,
+      "end_sec": 80.247,
+      "estimated_duration_sec": 12.53,
+      "narration": "For the first time in a high-revving Porsche engine, piezo fuel injectors split each direct-injection event into up to five individual pulses for cleaner combustion.",
+      "paragraph_id": "ch02_p02",
+      "fact_ids": [
+        "fact-2525022206",
+        "fact-220256ad8b",
+        "fact-cbf7780c9a"
+      ],
+      "source_ids": [
+        "src-027a7a98b1",
+        "src-2c80183a42",
+        "src-56af303c73"
+      ],
+      "source_citations": [
+        "June 2019 Launch Press Release — Porsche 718 Spyder and 718 Cayman GT4 (p. 2)",
+        "Porsche 718 Spyder & 718 Cayman GT4 International Driving Event Press Kit (V6) (p. 8)",
+        "Technical Specifications — Porsche 718 Cayman GT4 (6-Speed Manual) (p. 1)"
+      ],
+      "model_year": 2019,
+      "transmission_variant": "manual_6",
+      "technical_subject": "engine_architecture",
+      "asset_ids": [
+        "ast-f5f7aa2a4f6a"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/982-718-cayman-gt4/P19_0567_a3_rgb_a7d98e40.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-b20d9d500fb1",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/982-718-cayman-gt4/P19_0549_a3_rgb_42c6d208.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": null,
+      "graphic_overlays": {
+        "show_chapter_plate": false,
+        "show_lower_third_citation": true,
+        "citation_text": "June 2019 Launch Press Release — Porsche 718 Spyder and 718 Cayman GT4 (p. 2)",
+        "badge_text": "2019 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic static_hold at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 10.266
+    },
+    {
+      "scene_id": "scn_02_007",
+      "chapter_number": 2,
+      "chapter_title": "The Naturally Aspirated Engine",
+      "is_chapter_opening": false,
+      "start_sec": 80.247,
+      "end_sec": 91.364,
+      "estimated_duration_sec": 11.6,
+      "narration": "Under light part-load cruising, adaptive cylinder control temporarily interrupts injection to one cylinder bank, alternating banks every twenty seconds to maintain thermal balance.",
+      "paragraph_id": "ch02_p02",
+      "fact_ids": [
+        "fact-2525022206",
+        "fact-220256ad8b",
+        "fact-cbf7780c9a"
+      ],
+      "source_ids": [
+        "src-027a7a98b1",
+        "src-2c80183a42",
+        "src-56af303c73"
+      ],
+      "source_citations": [
+        "June 2019 Launch Press Release — Porsche 718 Spyder and 718 Cayman GT4 (p. 2)",
+        "Porsche 718 Spyder & 718 Cayman GT4 International Driving Event Press Kit (V6) (p. 8)",
+        "Technical Specifications — Porsche 718 Cayman GT4 (6-Speed Manual) (p. 1)"
+      ],
+      "model_year": 2019,
+      "transmission_variant": "manual_6",
+      "technical_subject": "engine_architecture",
+      "asset_ids": [
+        "ast-706bf29c851b"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/982-718-cayman-gt4/P19_0440_a3_rgb_da332106.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-b20d9d500fb1",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/982-718-cayman-gt4/P19_0549_a3_rgb_42c6d208.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": null,
+      "graphic_overlays": {
+        "show_chapter_plate": false,
+        "show_lower_third_citation": true,
+        "citation_text": "June 2019 Launch Press Release — Porsche 718 Spyder and 718 Cayman GT4 (p. 2)",
+        "badge_text": "2019 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic static_hold at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 11.117
+    }
+  ],
+  "actual_total_duration_sec": 91.364
+}

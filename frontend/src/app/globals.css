@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root {
+  --surface-canvas: #0c0c0e;
+  --surface-elevated: #141418;
+  --surface-card: #111114;
+  --surface-hover: #1b1b20;
+  --ink-primary: #f5f5f7;
+  --ink-secondary: #a1a1a6;
+  --ink-muted: #6e6e73;
+  --rule-hairline: rgba(255, 255, 255, 0.1);
+  --rule-strong: rgba(255, 255, 255, 0.2);
+  --accent-guards-red: #c8102e;
+  --accent-positive: #2ea05a;
+}
+
+html,
+body {
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-panel {
+  background-color: var(--surface-card);
+  border: 1px solid var(--rule-hairline);
+}

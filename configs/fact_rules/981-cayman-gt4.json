@@ -1,0 +1,31 @@
+[
+  {
+    "category": "development",
+    "fact_key": "981_gt4_launch",
+    "claim_template": "Introduced in February 2015 ahead of the Geneva Motor Show, the 981-generation Porsche Cayman GT4 was the first Cayman derivative developed by Porsche's GT department in Weissach.",
+    "value_text": "February 2015 (Geneva Motor Show)",
+    "model_year": 2015,
+    "transmission_variant": "manual_6",
+    "patterns": ["3\\.8-?litre|predecessor|Geneva"]
+  },
+  {
+    "category": "engine",
+    "fact_key": "981_gt4_power_385",
+    "claim_template": "The 981 Cayman GT4 was powered by a mid-mounted 3.8-litre (3,800 cc) naturally aspirated flat-six producing 385 PS (283 kW) and paired exclusively with a six-speed manual gearbox.",
+    "value_numeric": 385.0,
+    "value_text": "385 PS (283 kW), 3,800 cc flat-six, 6-speed manual",
+    "unit": "PS",
+    "model_year": 2015,
+    "transmission_variant": "manual_6",
+    "patterns": ["385\\s*PS|3\\.8"]
+  },
+  {
+    "category": "performance_launch",
+    "fact_key": "981_gt4_nordschleife",
+    "claim_template": "With 911 GT3-derived front suspension, mechanical limited-slip differential and fixed rear wing, the 981 Cayman GT4 recorded a 7:40 lap on the 20.6 km Nürburgring Nordschleife — twelve seconds slower than its 2019 982 successor.",
+    "value_text": "7:40 Nordschleife (12 s ahead of 982 succession)",
+    "model_year": 2015,
+    "transmission_variant": "manual_6",
+    "patterns": ["Nordschleife|7:40|12 seconds"]
+  }
+]

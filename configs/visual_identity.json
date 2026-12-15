@@ -1,0 +1,35 @@
+{
+  "brand": "GT Intel Factory Archive",
+  "compatible_parent": "Porsche GT Intel",
+  "disclaimer": "Independent engineering archive. Not an official Porsche publication or endorsed by Dr. Ing. h.c. F. Porsche AG.",
+  "palette": {
+    "graphite_black": "#0C0C0E",
+    "canvas_black": "#111111",
+    "carbon_grey": "#18181B",
+    "surface_elevated": "#1E1E22",
+    "rule_hairline": "rgba(255, 255, 255, 0.12)",
+    "off_white": "#F5F5F7",
+    "ink_secondary": "#A1A1A6",
+    "ink_muted": "#6E6E73",
+    "guards_red": "#C8102E",
+    "guards_red_bright": "#E3263C",
+    "titanium_silver": "#8E9299",
+    "ceramic_gold": "#D4AF37",
+    "telemetry_teal": "#2EA05A"
+  },
+  "typography": {
+    "display_font": "Liberation Sans",
+    "body_font": "Liberation Sans",
+    "mono_font": "DejaVu Sans Mono"
+  },
+  "motion_principles": {
+    "style": "Precision engineering dossier — restrained dissolves, linear callout reveals, subtle slow camera drifts (<= 4% zoom/pan)",
+    "prohibited": [
+      "neon_glow",
+      "fake_holograms",
+      "lens_flares",
+      "flying_3d_text",
+      "excessive_wipes"
+    ]
+  }
+}

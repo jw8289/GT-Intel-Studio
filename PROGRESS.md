@@ -1,0 +1,9 @@
+# Progress Log — GT Intel Studio
+
+## 2026-12-15
+- **Phase 1 (Foundation):** Initialised repository `jw8289/GT-Intel-Studio` without modifying `jw8289/porsche-gt-intel`. Synced `porsche_gt_taxonomy.v1.json` and `uk_msrp_reference.json`. Implemented 19-state SQLite state machine, cost/disk limits (`£0.00` default), hardware encoder detection, and security controls (`SOURCE_POLICY.md`, `QA_POLICY.md`, `COST_POLICY.md`, `LICENSE_REGISTER.md`).
+- **Phase 2 (Porsche Archive Acquisition):** Implemented Agent 1 (Archive Researcher) & Agent 2 (Asset Librarian). Acquired 16 verified Porsche sources (`newsroom.porsche.com` press kit PDFs, technical data sheets, HTML engineering chapters, UK MSRP record) and 17 verified unique 5K/HD assets (`5040×3564` / `5040×3787`), isolating and rejecting 79 wrong-model/sibling assets (718 Spyder, GT4 RS, thumbnails).
+- **Phase 3 (Research & Documentary Generation):** Extracted 29 source-grounded facts with 2 documented conflict resolutions (early launch sheet 6-piston rear brake typo vs 4-piston confirmed spec; June >10s vs July 12s Nordschleife delta). Built 12-chapter British English documentary blueprint (~19 min, 78 scenes) and Kokoro ONNX local narration pipeline (`-14.0 LUFS` target).
+- **Phase 4 (90-Second Engineering Sequence PoC):** Rendered 91.36s 4K UHD engine sequence (`documentary-4k.mp4`, `1080p`, `720p`, 30s/60s trailers, SRT/VTT, QA report). Applied single-frame `loop=-1:size=1` + `xfade` FFmpeg optimisation (>5x faster 4K scene rendering). Adversarial QA passed with 0 critical defects and 0 warnings.
+- **Phase 5 (Full Pilot Documentary — In Progress):** Full `001-718-Cayman-GT4` 12-chapter 4K UHD documentary currently rendering (~19.1 min, 78 scenes).
+- **Dashboard & Tests:** Built Next.js desktop dashboard (`frontend/`), FastAPI control server (`backend/api/app.py`), Windows setup scripts (`scripts/windows_setup.ps1`, `docs/WINDOWS_SETUP.md`), and passing unit test suite (11/11).

@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.0.0",
+  "variant_slug": "982-718-cayman-gt4",
+  "series": "GT Intel Factory Archive",
+  "title": "Porsche 718 Cayman GT4 — The Complete Engineering Story",
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "title": "Introduction and Origins",
+      "transmission_scope": "manual_6",
+      "paragraphs": [
+        {
+          "technical_subject": "development",
+          "graphic_mode": "title_dossier",
+          "fact_keys": ["launch_announcement_date", "motorsport_transfer"],
+          "callout_specs": [
+            {"label": "Chassis Code", "value": "982 (718 Cayman GT4)"},
+            {"label": "Launch Date", "value": "18 June 2019"},
+            {"label": "Powertrain", "value": "3,995 cc NA Flat-Six"},
+            {"label": "Gearbox", "value": "6-Speed Manual"}
+          ],
+          "narration": "On the eighteenth of June 2019, Porsche unveiled the 982-generation 718 Cayman GT4 alongside its open-top sister model, the 718 Spyder. At a moment when forced induction had already replaced atmospheric engines across the standard 718 range, Porsche Motorsport chose to anchor its entry-level GT road car to a newly developed four-litre naturally aspirated flat-six and a six-speed manual transmission. For the first time, the Cayman GT4 and the Spyder shared a technically identical powertrain, chassis and braking foundation."
+        },
+        {
+          "technical_subject": "motorsport",
+          "fact_keys": ["motorsport_transfer", "nurburgring_improvement"],
+          "narration": "The original 981 Cayman GT4 of 2015 had established the template by pairing a mid-engined chassis with front suspension hardware derived from the 911 GT3. For the 982 generation, engineers in Weissach concentrated on three measurable objectives: increasing naturally aspirated output while meeting strict Euro 6d-Temp emissions regulations, raising total aerodynamic downforce by fifty per cent without adding drag, and sharpening track consistency. The cumulative result reduced the car's lap time around the 20.6-kilometre Nürburgring Nordschleife by twelve seconds."
+        },
+        {
+          "technical_subject": "technical_architecture",
+          "fact_keys": ["launch_announcement_date", "motorsport_transfer"],
+          "narration": "That twelve-second reduction did not stem from a single dramatic revision. Instead, Porsche Motorsport treated the mid-engined 982 bodyshell as an integrated engineering system in which exhaust packaging dictated rear diffuser geometry, rear downforce dictated front splitter balance, and combustion efficiency dictated cylinder-head hardware. Every major assembly in the launch specification was calibrated around mechanical feedback and sustained lap-after-lap repeatability."
+        }
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "title": "The Naturally Aspirated Engine",
+      "transmission_scope": "manual_6",
+      "paragraphs": [
+        {
+          "technical_subject": "engine_architecture",
+          "fact_keys": ["engine_family_origin", "displacement_bore_stroke", "max_power_output", "specific_power"],
+          "callout_specs": [
+            {"label": "Engine Family", "value": "9A2 Evo (992 Carrera base)"},
+            {"label": "Displacement", "value": "3,995 cc"},
+            {"label": "Bore × Stroke", "value": "102.0 × 81.5 mm"},
+            {"label": "Compression Ratio", "value": "13.0 : 1"},
+            {"label": "Peak Output", "value": "420 PS (309 kW) @ 7,600 rpm"}
+          ],
+          "narration": "At the centre of the 718 Cayman GT4 sits a 3,995 cubic centimetre naturally aspirated six-cylinder boxer engine derived from the same 9A2 Evo architecture as the twin-turbocharged units in the 992-series 911 Carrera. By enlarging the bore to 102.0 millimetres and lengthening the stroke to 81.5 millimetres, engineers achieved a 13.0 to 1 compression ratio without forced induction. Peak output rises to 309 kilowatts, or 420 PS and 414 brake horsepower, at 7,600 rpm, equating to 105.1 PS per litre and 35 PS more than the outgoing 3.8-litre 981 GT4."
+        },
+        {
+          "technical_subject": "engine_architecture",
+          "graphic_mode": "power_torque_curve",
+          "fact_keys": ["max_torque_manual", "piezo_direct_injection", "adaptive_cylinder_control"],
+          "callout_specs": [
+            {"label": "Manual Torque", "value": "420 Nm (5,000–6,800 rpm)"},
+            {"label": "Max Engine Speed", "value": "8,000 rpm"},
+            {"label": "Fuel Injection", "value": "Piezo (up to 5 pulses)"},
+            {"label": "Part-Load Tech", "value": "Adaptive Cylinder Control"}
+          ],
+          "narration": "Maximum engine speed climbs by 200 rpm to an 8,000 rpm cutoff, while the six-speed manual model delivers a broad plateau of 420 Newton-metres between 5,000 and 6,800 rpm. Meeting modern particulate limits required two critical innovations. For the first time in a high-revving Porsche engine, piezo fuel injectors split each direct-injection event into up to five individual pulses for cleaner combustion. Under light part-load cruising, adaptive cylinder control temporarily interrupts injection to one cylinder bank, alternating banks every twenty seconds to maintain thermal balance."
+        },
+        {
+          "technical_subject": "engine_architecture",
+          "fact_keys": ["engine_family_origin", "piezo_direct_injection", "adaptive_cylinder_control"],
+          "narration": "Inside the crankcase, high-revving durability rests on an extremely rigid forged-steel crankshaft with 67-millimetre main bearings and geometrically optimised connecting rods. Beneath it, a reinforced plastic oil sump reduces component mass by 36.5 per cent compared with the previous cast unit. Up top, rocker arms with hydraulic valve-clearance compensation actuate four valves per cylinder, while VarioCam adjusts camshaft timing across thirty crankshaft degrees on the exhaust side. At up to 200 bar injection pressure, the centrally placed piezo crystals open and close in microseconds to prevent wall wetting and soot formation, while adaptive cylinder deactivation operates between 1,600 and 3,000 rpm below 100 Newton-metres, cutting CO2 emissions by roughly eleven grams per kilometre."
+        },
+        {
+          "technical_subject": "engine_drivetrain",
+          "fact_keys": ["intake_valvetrain_lubrication", "exhaust_gpf_arch_silencer"],
+          "narration": "Gas exchange relies on a variable intake manifold equipped with two switchable resonance flaps that open individually or together according to engine speed, tuning the pulsating air column for linear response. High lateral cornering loads on circuit tyres demand uninterrupted oil pressure, so Porsche specified integrated dry-sump lubrication with a demand-controlled oil pump. Spent gases pass through broadband lambda control monitoring each bank independently, entering a twin-branch sports exhaust with two automatically regenerating gasoline particulate filters and a single-chamber, saddle-shaped arch rear silencer engineered specifically to preserve exhaust volume while freeing underbody space."
+        }
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "title": "Transmission and Drivetrain",
+      "transmission_scope": "manual_6",
+      "paragraphs": [
+        {
+          "technical_subject": "engine_drivetrain",
+          "fact_keys": ["manual_gearbox_ratios", "padm_ptv_differential"],
+          "callout_specs": [
+            {"label": "Transmission", "value": "6-Speed Manual"},
+            {"label": "1st / 2nd / 3rd", "value": "3.31 / 1.95 / 1.41"},
+            {"label": "4th / 5th / 6th", "value": "1.13 / 0.95 / 0.81"},
+            {"label": "Final Drive Ratio", "value": "3.89 : 1"}
+          ],
+          "narration": "For its 2019 launch specification, the 718 Cayman GT4 was offered exclusively with a six-speed manual transaxle paired to a dual-mass flywheel carried across directly from the 911 GT3. Individual forward gear ratios run 3.31 in first, 1.95 in second, 1.41 in third, 1.13 in fourth, 0.95 in fifth and 0.81 in sixth, driving a 3.89 final drive. A shortened gear lever sits close to the steering wheel rim, while a dedicated Auto Blip switch on the centre console engages dynamic throttle-blipping during downshifts to reduce driveline shock and stabilise the rear axle under heavy braking."
+        },
+        {
+          "technical_subject": "engine_drivetrain",
+          "fact_keys": ["padm_ptv_differential"],
+          "narration": "Power reaches the rear axle through Porsche Torque Vectoring with a mechanical limited-slip rear differential, applying selective brake intervention to the inside rear wheel on corner entry while directing greater tractive effort to the outer tyre on exit. Crucially, Porsche Active Drivetrain Mounts use magnetorheological fluid to vary mount stiffness instantaneously: remaining compliant over broken road surfaces, then stiffening during hard cornering and load reversals so the mass of the mid-mounted engine and transaxle cannot unsettle chassis balance."
+        }
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "title": "Aerodynamic Engineering",
+      "transmission_scope": "manual_6",
+      "paragraphs": [
+        {
+          "technical_subject": "aerodynamics",
+          "graphic_mode": "airflow_schematic",
+          "fact_keys": ["downforce_and_drag_efficiency", "rear_diffuser_wing_air_curtains"],
+          "callout_specs": [
+            {"label": "Total Downforce", "value": "+50% vs 981 GT4"},
+            {"label": "Drag Coefficient", "value": "cd 0.34 (cd × A = 0.69 m²)"},
+            {"label": "Rear Diffuser Share", "value": "~30% of Rear Downforce"},
+            {"label": "Rear Wing Gain", "value": "+20% (+12 kg @ 200 km/h)"}
+          ],
+          "narration": "Aerodynamics represent one of the most consequential advances over the first-generation GT4. Drawing directly from experience gained with the 981 GT4 Clubsport race car, Porsche increased total aerodynamic downforce by up to fifty per cent without increasing overall drag, holding the drag coefficient at 0.34 and the drag area at 0.69 square metres. Rather than relying solely on a steep rear wing angle—which inevitably exacts a high-speed drag penalty—engineers balanced downforce cleanly across both axles."
+        },
+        {
+          "technical_subject": "aerodynamics",
+          "fact_keys": ["rear_diffuser_wing_air_curtains", "exhaust_gpf_arch_silencer"],
+          "narration": "Packaging the saddle-shaped rear silencer allowed Porsche to replace the 981's twin separate silencers with an unobstructed, rising rear diffuser tunnel fed by underbody guide strakes, generating roughly thirty per cent of rear-axle downforce with minimal drag. Above the bootlid, the redesigned fixed rear wing with integrated winglets delivers twenty per cent greater efficiency—worth twelve additional kilograms of rear downforce at 200 kilometres per hour, and contributing to 122 kilograms of total rear downforce at maximum speed."
+        },
+        {
+          "technical_subject": "aerodynamics",
+          "fact_keys": ["rear_diffuser_wing_air_curtains"],
+          "narration": "At the nose, the pronounced front splitter carries a golf-ball-textured dimpled underside that keeps boundary-layer airflow attached cleanly around the contour, reducing drag while cutting front-axle lift. Outer bumper air curtains channel air through internal ducts ahead of the front wheels to calm wheel-housing turbulence, while the central apron intake vents upward through the centre radiator ahead of the bonnet behind an extraction Gurney flap. Beneath the floor, NACA ducts draw cooling air directly towards the engine bay and gasoline particulate filters without disturbing aerodynamic efficiency."
+        }
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "title": "Motorsport Chassis",
+      "transmission_scope": "manual_6",
+      "paragraphs": [
+        {
+          "technical_subject": "chassis_suspension",
+          "fact_keys": ["gt_axles_pasm_30mm", "steering_and_psm"],
+          "callout_specs": [
+            {"label": "Ride Height", "value": "-30 mm vs Standard 718"},
+            {"label": "Damper Control", "value": "PASM Sports Calibration"},
+            {"label": "Adjustability", "value": "Toe, Camber & Anti-Roll Bars"},
+            {"label": "Steering Ratio", "value": "17.06:1 to 13.15:1"}
+          ],
+          "narration": "Beneath the aluminium-steel composite body, the 982 GT4 employs a motorsport-derived chassis built around lightweight spring-strut front and rear axles. Helper springs keep the main coils seated under full rebound, while partial ball-joint suspension mounts eliminate elastomeric bushing compliance for sharper steering response and higher kinematic accuracy. Porsche Active Suspension Management adaptive dampers lower the body by thirty millimetres relative to a standard 718 Cayman, lowering the centre of gravity and reducing pitch and roll."
+        },
+        {
+          "technical_subject": "chassis_suspension",
+          "fact_keys": ["gt_axles_pasm_30mm", "steering_and_psm"],
+          "narration": "Crucially for circuit drivers, camber, toe angles and anti-roll bar stiffness can all be adjusted manually to suit specific tracks or tyre compounds. Electromechanical direct steering works through a variable rack ranging from 17.06 to 1 on centre to 13.15 to 1 at lock, delivering an 11.4-metre turning circle. Porsche Stability Management is calibrated with higher intervention thresholds for GT use and can be deactivated cleanly in two stages: ESC OFF, or complete ESC plus traction control deactivation."
+        }
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "title": "Brakes, Wheels and Tyres",
+      "transmission_scope": "manual_6",
+      "paragraphs": [
+        {
+          "technical_subject": "brakes_wheels",
+          "graphic_mode": "brake_comparison",
+          "fact_keys": ["standard_steel_brakes_conflict_checked", "optional_pccb_brakes"],
+          "callout_specs": [
+            {"label": "Standard Discs", "value": "380 mm Steel Composite"},
+            {"label": "Standard Callipers", "value": "6-Piston Front / 4-Piston Rear"},
+            {"label": "Optional PCCB", "value": "410 mm Front / 390 mm Rear"},
+            {"label": "PCCB Mass Saving", "value": "~50% Lighter Rotors"}
+          ],
+          "narration": "Repeated heavy braking from high circuit speeds demands thermal capacity as much as raw clamping force. Standard specification fits 380-millimetre cross-drilled, internally vented grey cast-iron composite discs mounted to lightweight aluminium rotor hats, measuring 34 millimetres thick at the front and 30 millimetres at the rear. Red aluminium monobloc fixed callipers apply six pistons at the front axle and four pistons at the rear—a detail verified across Porsche's press kit and subsequent PDK datasheet despite an early launch-sheet typographical error."
+        },
+        {
+          "technical_subject": "brakes_wheels",
+          "fact_keys": ["optional_pccb_brakes", "wheels_and_uhp_tyres"],
+          "narration": "Buyers seeking maximum fade resistance and lower unsprung mass could specify Porsche Ceramic Composite Brakes, enlarging the discs to 410 millimetres up front and 390 millimetres behind with yellow callipers while cutting rotor weight by approximately fifty per cent. Standard 20-inch satin-platinum alloy wheels measure 8.5 J by 20 ET 61 front and 11 J by 20 ET 50 rear, wearing Porsche N1-homologated ultra-high-performance tyres sized 245/35 ZR20 and 295/30 ZR20—specially tuned in tread compound for dry-road and circuit lateral grip."
+        }
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "title": "Exterior and Body Construction",
+      "transmission_scope": "manual_6",
+      "paragraphs": [
+        {
+          "technical_subject": "exterior_action",
+          "graphic_mode": "dimension_blueprint",
+          "fact_keys": ["body_dimensions", "din_weight_manual"],
+          "callout_specs": [
+            {"label": "Length", "value": "4,456 mm"},
+            {"label": "Width (Mirrors)", "value": "1,801 mm (1,994 mm)"},
+            {"label": "Height / Wheelbase", "value": "1,269 mm / 2,484 mm"},
+            {"label": "Unladen Weight (DIN)", "value": "1,420 kg"}
+          ],
+          "narration": "Every external change on the 982 718 Cayman GT4 serves airflow or thermal management. Overall length stands at 4,456 millimetres, width at 1,801 millimetres excluding mirrors—or 1,994 millimetres across the mirror housings—and roof height at just 1,269 millimetres over a 2,484-millimetre wheelbase. Track widths measure 1,538 millimetres across the front axle and 1,534 millimetres across the rear, giving the wide 20-inch wheels a purposeful, planted stance within the arches."
+        },
+        {
+          "technical_subject": "exterior_action",
+          "fact_keys": ["din_weight_manual", "exhaust_gpf_arch_silencer"],
+          "narration": "Optimised honeycomb air-inlet grilles reduce intake flow obstruction ahead of the heat exchangers, while sideblades sculpted onto the lateral air intakes behind the doors channel processed cooling and combustion air into the mid-mounted engine compartment. At the rear, twin high-gloss black exhaust tailpipes sit cleanly outboard of the diffuser strakes, and unladen weight according to the DIN standard measures 1,420 kilograms—yielding a power-to-weight ratio of 3.4 kilograms per PS, or 4.6 kilograms per kilowatt."
+        }
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "title": "Interior and Driver Environment",
+      "transmission_scope": "manual_6",
+      "paragraphs": [
+        {
+          "technical_subject": "interior_cockpit",
+          "fact_keys": ["interior_clubsport_pcm"],
+          "callout_specs": [
+            {"label": "Steering Wheel", "value": "360 mm Alcantara GT4"},
+            {"label": "Rev Counter", "value": "Titanium Dial · Yellow Needle"},
+            {"label": "Door Release", "value": "Silver Textile Loops"},
+            {"label": "Infotainment", "value": "PCM (Deletable for Weight)"}
+          ],
+          "narration": "Inside the two-seat cabin, Porsche stripped away decorative excess in favour of tactile clarity. Black Alcantara covers the lower dashboard, armrest, shortened gear lever and the rim of the 360-millimetre GT4 sports steering wheel, complete with black spoke inserts and a black twelve-o'clock marker. Directly ahead of the driver sits a titanium-coloured central tachometer carrying the GT4 script and Porsche Motorsport's traditional yellow markings and needle, flanked by displays for oil temperature and tyre pressure."
+        },
+        {
+          "technical_subject": "interior_cockpit",
+          "fact_keys": ["interior_clubsport_pcm"],
+          "narration": "Lightweight silver textile door-opening loops replace conventional metal handles, while buyers choose between standard leather-and-Alcantara Sports Seats Plus, 18-way adaptive sports seats, or lightweight carbon-reinforced full-bucket seats with thorax airbags. Although Porsche Communication Management with a mobile-phone interface is fitted as standard, owners intending dedicated circuit use could delete the infotainment module entirely at no cost to reduce mass, and add the optional Chrono package with lap-trigger preparation and ten-hertz GPS Track Precision telemetry."
+        }
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "title": "Factory Specification and UK Options",
+      "transmission_scope": "manual_6",
+      "paragraphs": [
+        {
+          "technical_subject": "interior_cockpit",
+          "fact_keys": ["uk_base_otr_price", "interior_clubsport_pcm"],
+          "callout_specs": [
+            {"label": "UK Launch Base OTR", "value": "£75,348"},
+            {"label": "Clubsport Roll Bar", "value": "Rear Steel (Cage-Ready)"},
+            {"label": "Fire Extinguisher", "value": "2.5 kg Motorsport Unit"},
+            {"label": "Harness", "value": "6-Point HANS-Compatible"}
+          ],
+          "narration": "In the United Kingdom, the 2019 718 Cayman GT4 launched with a base On-The-Road list price of 75,348 pounds sterling, excluding factory options. Standard equipment included the four-litre flat-six, six-speed manual gearbox, PASM sports suspension, Porsche Torque Vectoring, 20-inch satin-platinum wheels, bi-xenon lighting and Alcantara-trimmed Sports Seats Plus, establishing a focused baseline before personalisation."
+        },
+        {
+          "technical_subject": "interior_cockpit",
+          "fact_keys": ["interior_clubsport_pcm", "optional_pccb_brakes"],
+          "narration": "For owners building a circuit-biased specification, Porsche offered the optional Clubsport package exclusively alongside the full-bucket seats. This factory option installs a bolted rear steel roll bar engineered for expansion into a full front-and-rear cage, a 2.5-kilogram handheld motorsport fire extinguisher, and a six-point driver's harness compatible with Head and Neck Support devices, with a matching passenger harness also available. Paired with optional PCCB ceramic brakes and Chrono lap-trigger hardware, the road car bridged the gap directly to Porsche's customer racing division."
+        }
+      ]
+    },
+    {
+      "chapter_number": 10,
+      "title": "Performance and Development",
+      "transmission_scope": "manual_6",
+      "paragraphs": [
+        {
+          "technical_subject": "performance_launch",
+          "fact_keys": ["manual_acceleration_top_speed", "nurburgring_improvement"],
+          "callout_specs": [
+            {"label": "0–60 mph", "value": "4.2 seconds"},
+            {"label": "0–100 km/h", "value": "4.4 seconds"},
+            {"label": "0–200 km/h", "value": "13.8 seconds"},
+            {"label": "Top Speed", "value": "304 km/h (189 mph)"}
+          ],
+          "narration": "Paired with the six-speed manual gearbox, the 2019 718 Cayman GT4 accelerates from rest to 100 kilometres per hour in 4.4 seconds, reaches sixty miles per hour in 4.2 seconds, passes 160 kilometres per hour in 9.0 seconds and clears 200 kilometres per hour in 13.8 seconds. In-gear flexibility from 80 to 120 kilometres per hour in fifth takes 6.0 seconds, while reduced aerodynamic drag penalty allows top speed to climb nine kilometres per hour over the 981 predecessor to 304 kilometres per hour."
+        },
+        {
+          "technical_subject": "knockhill_circuit",
+          "fact_keys": ["knockhill_scottish_launch", "nurburgring_improvement"],
+          "narration": "Beyond its twelve-second lap-time gain on the 20.6-kilometre Nürburgring Nordschleife, Porsche chose Scotland for the international press launch in July 2019—combining Highland test routes north of the 2.6-kilometre Queensferry Crossing with circuit sessions at Knockhill Racing Circuit in Fife. Measuring 2.04 kilometres across six right-hand and two left-hand corners over undulating pastureland beneath the 364-metre Knock Hill, Knockhill's FIA-accredited layout exposed chassis compliance, kerb composure and manual gearbox precision in demanding British weather."
+        },
+        {
+          "technical_subject": "knockhill_circuit",
+          "fact_keys": ["knockhill_scottish_launch", "manual_acceleration_top_speed"],
+          "narration": "Originally constructed in 1972 and active since 1974 as Scotland's only FIA-accredited permanent circuit, Knockhill tested high-speed compression and blind crests where a mid-engined layout rewards progressive damping and predictable rear-axle lockup. Out on the surrounding roads of Fife and Perthshire, Porsche's calibration of PASM Normal mode demonstrated how the thirty-millimetre lowered chassis could still absorb coarse British tarmac without sacrificing roll stiffness or steering precision."
+        }
+      ]
+    },
+    {
+      "chapter_number": 11,
+      "title": "The Subsequent PDK Evolution",
+      "transmission_scope": "pdk_7",
+      "is_pdk_evolution": true,
+      "paragraphs": [
+        {
+          "technical_subject": "pdk_evolution",
+          "graphic_mode": "spec_comparison",
+          "model_year": 2020,
+          "transmission_variant": "pdk_7",
+          "fact_keys": ["pdk_2020_evolution:pdk_7"],
+          "callout_specs": [
+            {"label": "PDK Introduction", "value": "September 2020 (MY21)"},
+            {"label": "PDK Peak Torque", "value": "430 Nm @ 5,500 rpm"},
+            {"label": "PDK 0–100 km/h", "value": "3.9 s (-0.5 s vs Manual)"},
+            {"label": "PDK Weight (DIN)", "value": "1,450 kg (+30 kg)"}
+          ],
+          "narration": "To preserve historical accuracy, the original June 2019 launch specification must be distinguished from Porsche's subsequent transmission update announced in late 2020 for the 2021 model year. When Porsche introduced the optional seven-speed PDK dual-clutch transmission, peak engine power remained unchanged at 420 PS, or 309 kilowatts, at 7,600 rpm, but maximum torque increased by ten Newton-metres to 430 Newton-metres at 5,500 rpm."
+        },
+        {
+          "technical_subject": "pdk_evolution",
+          "model_year": 2020,
+          "transmission_variant": "pdk_7",
+          "fact_keys": ["pdk_2020_ratios_weight_perf:pdk_7"],
+          "narration": "Shorter lower ratios in the seven-speed PDK—3.91 in first through 0.71 in seventh, matched to a 3.62 final drive—combined with uninterrupted dual-clutch shifts to cut the 0 to 100 kilometres per hour sprint by half a second to 3.9 seconds, 0 to 60 miles per hour to 3.7 seconds, and 0 to 200 kilometres per hour to 13.4 seconds. However, the PDK assembly added thirty kilograms, raising DIN unladen weight from 1,420 to 1,450 kilograms, while top speed settled two kilometres per hour lower at 302 kilometres per hour."
+        }
+      ]
+    },
+    {
+      "chapter_number": 12,
+      "title": "Engineering Conclusions",
+      "transmission_scope": "manual_6",
+      "paragraphs": [
+        {
+          "technical_subject": "technical_architecture",
+          "graphic_mode": "spec_summary",
+          "fact_keys": ["max_power_output", "downforce_and_drag_efficiency", "gt_axles_pasm_30mm", "din_weight_manual"],
+          "callout_specs": [
+            {"label": "Engine", "value": "3,995 cc NA · 420 PS"},
+            {"label": "Aero Efficiency", "value": "+50% Downforce · cd 0.34"},
+            {"label": "Mass (Manual DIN)", "value": "1,420 kg (3.4 kg/PS)"},
+            {"label": "Nordschleife Gain", "value": "-12 s vs 981 GT4"}
+          ],
+          "narration": "Viewed as a complete engineering system, the 2019 Porsche 718 Cayman GT4 demonstrates how tightly packaging, thermodynamics and aerodynamics interact inside a compact mid-engined platform. Repackaging the rear silencer into a single-chamber saddle arch did not merely clean up exhaust flow—it unlocked the rear diffuser that accounts for nearly a third of rear-axle downforce, allowing fifty per cent more total downforce without harming top speed."
+        },
+        {
+          "technical_subject": "technical_architecture",
+          "fact_keys": ["launch_announcement_date", "uk_base_otr_price", "nurburgring_improvement"],
+          "narration": "By pairing a high-revving 4.0-litre atmospheric flat-six with motorsport ball-joint suspension, adjustable geometry and an engaging six-speed manual gearbox—before later offering PDK for drivers prioritising lap-time repeatability—Weissach created a benchmark mid-engined road car. Every specification presented in this documentary is traceable directly to Porsche's original press archives and UK launch documentation."
+        },
+        {
+          "technical_subject": "technical_architecture",
+          "fact_keys": ["max_power_output", "manual_gearbox_ratios", "uk_base_otr_price"],
+          "narration": "To summarise the verified June 2019 launch figures: 3,995 cubic centimetres, 309 kilowatts or 420 PS at 7,600 rpm, 420 Newton-metres between 5,000 and 6,800 rpm, an 8,000 rpm redline, 1,420 kilograms DIN unladen mass, 0 to 100 kilometres per hour in 4.4 seconds, a 304 kilometres per hour maximum speed, and a UK launch list price of 75,348 pounds sterling. This concludes Episode 001 of the GT Intel Factory Archive."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[project]
+name = "gt-intel-studio"
+version = "1.0.0"
+description = "GT Intel Studio — Autonomous Automotive Engineering Documentary Production Platform"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
