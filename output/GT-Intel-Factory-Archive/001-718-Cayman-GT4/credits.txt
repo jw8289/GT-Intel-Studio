@@ -1,7 +1,7 @@
 Porsche 718 Cayman GT4 — The Complete Engineering Story — Source & Media Credits
 ================================================================
-Independent documentary produced by GT Intel Studio (GT Intel Factory Archive).
-Not an official Porsche publication or endorsed by Dr. Ing. h.c. F. Porsche AG.
+Series: GT Intel Factory Archive — Episode 001
+Independent automotive engineering documentary produced by GT Intel Studio. Not an official Porsche publication or endorsed by Dr. Ing. h.c. F. Porsche AG or Porsche Cars GB.
 
 Primary Manufacturer Sources:
 - [src-b4839e9188] Porsche 718 Spyder & 718 Cayman GT4 Press Kit Hub (July 2019) (2019-07-05) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/en/press-kits/718-spyder-cayman-gt4.html
@@ -38,3 +38,4 @@ Media Assets Used:
 - [ast-8a7ba7caa12f] P19_0553_a3_rgb_25247d46.jpg (5040x3124) — © Dr. Ing. h.c. F. Porsche AG — SHA256:8a7ba7caa12f1504
 - [ast-303e5e71e822] 6409ad07_Nockhillcircuit.jpg (1935x1089) — © Dr. Ing. h.c. F. Porsche AG — SHA256:303e5e71e822c174
 - [ast-f24b29f90dba] a8456672_Highlights_CM20N3GOX0001_KV.jpg (1935x1089) — © Dr. Ing. h.c. F. Porsche AG — SHA256:f24b29f90dba7f74
+- [ast-74148532a18f] porsche_newstv_126456_1080p.mp4 (1920x1080) — © Dr. Ing. h.c. F. Porsche AG — SHA256:74148532a18fd110

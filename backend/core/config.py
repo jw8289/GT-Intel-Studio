@@ -20,6 +20,7 @@ AUDIO_CACHE_DIR = CACHE_DIR / "audio"
 GRAPHICS_CACHE_DIR = CACHE_DIR / "graphics"
 SCENES_CACHE_DIR = CACHE_DIR / "scenes"
 MODELS_DIR = DATA_DIR / "models"
+BRANDING_ASSETS_DIR = PROJECT_ROOT / "assets" / "branding"
 OUTPUT_ROOT = PROJECT_ROOT / "output" / "GT-Intel-Factory-Archive"
 DB_PATH = Path(os.environ.get("GT_STUDIO_DB_PATH", str(DATA_DIR / "studio.db")))
 
@@ -34,6 +35,7 @@ def ensure_directories() -> None:
         GRAPHICS_CACHE_DIR,
         SCENES_CACHE_DIR,
         MODELS_DIR,
+        BRANDING_ASSETS_DIR,
         OUTPUT_ROOT,
     ):
         d.mkdir(parents=True, exist_ok=True)
@@ -113,3 +115,19 @@ def list_all_variants() -> list[dict[str, Any]]:
                     }
                 )
     return out
+
+
+def load_episode_registry() -> dict[str, Any]:
+    reg_path = CONFIGS_DIR / "episode_registry.json"
+    if not reg_path.exists():
+        return {"series": "GT Intel Factory Archive", "episodes": {}}
+    return json.loads(reg_path.read_text(encoding="utf-8"))
+
+
+def get_permanent_episode_number(variant_slug: str) -> int:
+    reg = load_episode_registry()
+    eps = reg.get("episodes", {})
+    if variant_slug in eps:
+        return int(eps[variant_slug])
+    return (max(eps.values()) if eps else 0) + 1
+

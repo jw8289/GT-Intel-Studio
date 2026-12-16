@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from backend.core.config import get_variant_info, list_all_variants, load_limits
+from backend.core.config import get_permanent_episode_number, get_variant_info, list_all_variants, load_limits
 from backend.core.db import get_conn, init_db, rows_to_dicts
 from backend.core.hardware import detect_hardware_capabilities
 from backend.core.limits import check_disk_budget
@@ -60,7 +60,7 @@ class CreateJobRequest(BaseModel):
     target_resolution: str = Field(default="4k", pattern="^(4k|1080p|720p)$")
     include_pdk_chapter: bool = Field(default=True)
     sequence_filter: str | None = Field(default=None)
-    episode_number: int = Field(default=1, ge=1, le=999)
+    episode_number: int | None = Field(default=None, ge=1, le=999)
 
 
 class EditSceneRequest(BaseModel):
@@ -148,10 +148,11 @@ def start_job(req: CreateJobRequest) -> dict[str, Any]:
     )
     if req.sequence_filter:
         title = f"{title} ({req.sequence_filter})"
+    ep_num = req.episode_number or get_permanent_episode_number(req.variant_slug)
     job = create_job(
         variant_slug=req.variant_slug,
         title=title,
-        episode_number=req.episode_number,
+        episode_number=ep_num,
         model_year=req.model_year,
         transmission_variant=req.transmission_variant,
         target_duration_minutes=req.target_duration_minutes,

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "master_reference_video": "data/branding/gemini_generated_video_23da7958.mp4",
+  "brand_name": "PORSCHE GT INTEL",
+  "studio_brand": "GT INTEL STUDIO",
+  "archive_series": "GT Intel Factory Archive",
+  "tagline": "The Intelligence Behind the GT Market.",
+  "disclaimer": "Independent automotive engineering documentary produced by GT Intel Studio. Not an official Porsche publication or endorsed by Dr. Ing. h.c. F. Porsche AG or Porsche Cars GB.",
+  "colors": {
+    "charcoal_center": "#1F2120",
+    "charcoal_edge": "#25292C",
+    "charcoal_deep": "#141618",
+    "grid_line": "rgba(255,255,255,0.055)",
+    "graph_silver_light": "#B6BCC3",
+    "graph_silver_dark": "#5F656C",
+    "guards_red": "#C0101A",
+    "divider_highlight": "#9BA1A8",
+    "logo_white": "#F5F5F7",
+    "intel_silver": "#C4CAD4",
+    "tagline_grey": "#AEB4BC"
+  },
+  "durations_sec": {
+    "cold_open": 9.0,
+    "brand_intro": 10.0,
+    "trailer_sting": 4.0,
+    "episode_title": 5.0,
+    "closing_credits": 10.0
+  },
+  "locked_logo_sha256_note": "Central branding assets must remain identical across every episode; do not regenerate bespoke per-episode logos."
+}

@@ -6,7 +6,7 @@ import argparse
 import json
 import sys
 
-from backend.core.config import get_variant_info, list_all_variants
+from backend.core.config import get_permanent_episode_number, get_variant_info, list_all_variants
 from backend.core.db import init_db
 from backend.core.state_machine import approve_job, create_job, export_job, get_job
 from backend.pipeline.orchestrator import execute_production_job
@@ -25,7 +25,7 @@ def main(argv: list[str] | None = None) -> int:
     p_prod.add_argument("--duration", type=int, default=20)
     p_prod.add_argument("--voice", default="bm_daniel")
     p_prod.add_argument("--resolution", default="4k", choices=["4k", "1080p", "720p"])
-    p_prod.add_argument("--episode", type=int, default=1)
+    p_prod.add_argument("--episode", type=int, default=None, help="Permanent Factory Archive episode number (auto-resolved from registry when omitted)")
     p_prod.add_argument("--sequence", default=None, help="Optional sequence filter e.g. engine_90s")
     p_prod.add_argument("--no-pdk", action="store_true", help="Exclude subsequent PDK chapter")
 
@@ -58,10 +58,11 @@ def main(argv: list[str] | None = None) -> int:
         )
         if args.sequence:
             title = f"{title} ({args.sequence})"
+        ep_num = args.episode if args.episode is not None else get_permanent_episode_number(args.variant)
         job = create_job(
             variant_slug=args.variant,
             title=title,
-            episode_number=args.episode,
+            episode_number=ep_num,
             model_year=args.year,
             transmission_variant=args.transmission,
             target_duration_minutes=args.duration,

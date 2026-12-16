@@ -2,23 +2,26 @@
 
 An independent, source-grounded engineering documentary examining the 2019 Porsche 718 Cayman GT4 (982).
 Every technical specification is cross-referenced directly against official Porsche AG press kits and technical specification sheets.
+Independent automotive engineering documentary produced by GT Intel Studio. Not an official Porsche publication or endorsed by Dr. Ing. h.c. F. Porsche AG or Porsche Cars GB.
 
 ## Chapters
-00:00 Introduction and Origins
-01:48 The Naturally Aspirated Engine
-04:56 Transmission and Drivetrain
-06:15 Aerodynamic Engineering
-08:01 Motorsport Chassis
-09:13 Brakes, Wheels and Tyres
-10:29 Exterior and Body Construction
-11:44 Interior and Driver Environment
-12:52 Factory Specification and UK Options
-13:58 Performance and Development
-15:47 The Subsequent PDK Evolution
-17:04 Engineering Conclusions
+00:00 Cold Open & GT Intel Introduction
+00:24 Introduction and Origins
+02:12 The Naturally Aspirated Engine
+05:20 Transmission and Drivetrain
+06:39 Aerodynamic Engineering
+08:25 Motorsport Chassis
+09:37 Brakes, Wheels and Tyres
+10:53 Exterior and Body Construction
+12:08 Interior and Driver Environment
+13:16 Factory Specification and UK Options
+14:22 Performance and Development
+16:11 The Subsequent PDK Evolution
+17:28 Engineering Conclusions
+19:08 Credits & Independent Publication Notice
 
 ## Tags
-Porsche 718 Cayman GT4, 982 GT4, Porsche GT Intel, 4.0 flat-six, naturally aspirated, automotive engineering documentary, Porsche Motorsport, Weissach
+Porsche 718 Cayman GT4 (982), 982-718-cayman-gt4, Porsche GT Intel, automotive engineering documentary, Porsche Motorsport, Weissach
 
 ## Website Embed Metadata (JSON)
 ```json
@@ -26,20 +29,23 @@ Porsche 718 Cayman GT4, 982 GT4, Porsche GT Intel, 4.0 flat-six, naturally aspir
   "series": "GT Intel Factory Archive",
   "episode": 1,
   "variant_slug": "982-718-cayman-gt4",
-  "duration_sec": 1124.6,
+  "duration_sec": 1158.6,
+  "intro_offset_sec": 24.0,
   "chapters": [
-    "00:00 Introduction and Origins",
-    "01:48 The Naturally Aspirated Engine",
-    "04:56 Transmission and Drivetrain",
-    "06:15 Aerodynamic Engineering",
-    "08:01 Motorsport Chassis",
-    "09:13 Brakes, Wheels and Tyres",
-    "10:29 Exterior and Body Construction",
-    "11:44 Interior and Driver Environment",
-    "12:52 Factory Specification and UK Options",
-    "13:58 Performance and Development",
-    "15:47 The Subsequent PDK Evolution",
-    "17:04 Engineering Conclusions"
+    "00:00 Cold Open & GT Intel Introduction",
+    "00:24 Introduction and Origins",
+    "02:12 The Naturally Aspirated Engine",
+    "05:20 Transmission and Drivetrain",
+    "06:39 Aerodynamic Engineering",
+    "08:25 Motorsport Chassis",
+    "09:37 Brakes, Wheels and Tyres",
+    "10:53 Exterior and Body Construction",
+    "12:08 Interior and Driver Environment",
+    "13:16 Factory Specification and UK Options",
+    "14:22 Performance and Development",
+    "16:11 The Subsequent PDK Evolution",
+    "17:28 Engineering Conclusions",
+    "19:08 Credits & Independent Publication Notice"
   ]
 }
 ```

@@ -15,9 +15,10 @@ from backend.agents.audio_engineer import (
     measure_loudness,
     normalise_master_audio,
 )
+from backend.agents.branding import prepare_episode_branding_sequences
 from backend.agents.motion_graphics import prepare_scene_graphics
-from backend.core.config import SCENES_CACHE_DIR, load_limits, load_uk_msrp_reference, load_visual_identity
-from backend.core.db import get_conn, utcnow_iso
+from backend.core.config import SCENES_CACHE_DIR, get_variant_info, load_limits, load_uk_msrp_reference, load_visual_identity
+from backend.core.db import get_conn, rows_to_dicts, utcnow_iso
 from backend.core.hardware import detect_hardware_capabilities
 from backend.core.security import sha256_file, sha256_text
 from backend.core.state_machine import check_job_interrupts
@@ -361,9 +362,40 @@ def render_and_assemble_documentary(
             res = fut.result()
             scene_renders[res["scene_id"]] = res
 
-    # 4. Concatenate scene video tracks + mix subtle ambient underscore & loudnorm master audio
+    # 4. Build central GT Intel branding, cold opening, title card, and closing sequence
+    with get_conn(db_path) as conn:
+        facts = rows_to_dicts(conn.execute("SELECT * FROM technical_facts WHERE variant_slug = ?", (job["variant_slug"],)).fetchall())
+        sources = rows_to_dicts(conn.execute("SELECT * FROM sources WHERE variant_slug = ?", (job["variant_slug"],)).fetchall())
+        assets = rows_to_dicts(conn.execute("SELECT * FROM assets WHERE variant_slug = ?", (job["variant_slug"],)).fetchall())
+
+    variant = get_variant_info(job["variant_slug"]) or {"official_name": job["title"]}
+    brand = prepare_episode_branding_sequences(
+        job=job,
+        variant=variant,
+        sources=sources,
+        assets=assets,
+        work_dir=out_dir / "_work",
+        width=master_w,
+        height=master_h,
+        fps=fps,
+        encoder=encoder,
+    )
+    intro_offset = float(brand["intro_offset_sec"])
+    closing_dur = float(brand["closing_dur"])
+    total_timeline_sec = round(intro_offset + cursor + closing_dur, 3)
+    storyboard["intro_offset_sec"] = intro_offset
+    storyboard["branding"] = brand
+    storyboard["actual_total_duration_sec"] = total_timeline_sec
+
     ordered_clips = [scene_renders[sc["scene_id"]]["video_path"] for sc in storyboard["scenes"]]
-    latest_clip_mtime = max(Path(p).stat().st_mtime for p in ordered_clips)
+    full_video_clips = [
+        brand["cold_open_video"],
+        brand["brand_intro_video"],
+        brand["title_video"],
+        *ordered_clips,
+        brand["closing_video"],
+    ]
+    latest_clip_mtime = max(Path(p).stat().st_mtime for p in full_video_clips)
     master_name = "documentary-4k.mp4" if master_w >= 3840 else ("documentary-1080p.mp4" if master_w >= 1920 else "preview-720p.mp4")
     master_mp4 = out_dir / master_name
 
@@ -385,13 +417,13 @@ def render_and_assemble_documentary(
                 try:
                     w_val = int(next(x for x in parts if x.isdigit() and int(x) >= 640))
                     d_val = float(parts[-1])
-                    v_ok = (w_val == target_w and abs(d_val - cursor) <= 2.5)
+                    v_ok = (w_val == target_w and abs(d_val - total_timeline_sec) <= 2.5)
                 except (StopIteration, ValueError):
                     v_ok = False
             elif "audio" in parts:
                 try:
                     d_val = float(parts[-1])
-                    a_ok = abs(d_val - cursor) <= 2.5
+                    a_ok = abs(d_val - total_timeline_sec) <= 2.5
                 except ValueError:
                     a_ok = False
         return v_ok and a_ok
@@ -405,7 +437,7 @@ def render_and_assemble_documentary(
             loudness_cache.write_text(json.dumps(loudness, indent=2), encoding="utf-8")
     else:
         concat_txt = out_dir / "_work" / "concat.txt"
-        concat_txt.write_text("\n".join(f"file '{p}'" for p in ordered_clips) + "\n", encoding="utf-8")
+        concat_txt.write_text("\n".join(f"file '{p}'" for p in full_video_clips) + "\n", encoding="utf-8")
 
         raw_video = out_dir / "_work" / "master_video_only.mp4"
         subprocess.run(
@@ -436,8 +468,36 @@ def render_and_assemble_documentary(
             check=True,
             capture_output=True,
         )
+
+        # Stitch full timeline audio with smooth crossfades across Cold Open -> Brand Intro -> Title -> Narration -> Closing
+        brand_ms = int(round(brand["cold_open_dur"] * 1000))
+        nar_ms = int(round(intro_offset * 1000))
+        close_ms = max(nar_ms, int(round((intro_offset + cursor - 0.6) * 1000)))
+        full_timeline_raw = out_dir / "_work" / "full_timeline_raw.wav"
+        audio_graph = (
+            f"[0:a]afade=t=in:st=0:d=0.35,afade=t=out:st={max(0.0, cursor - 0.6):.2f}:d=0.55,adelay={nar_ms}|{nar_ms}[nar];"
+            f"[1:a]afade=t=out:st={max(0.0, brand['cold_open_dur'] - 1.0):.2f}:d=1.0[cold];"
+            f"[2:a]adelay={brand_ms}|{brand_ms}[br];"
+            f"[3:a]adelay={close_ms}|{close_ms}[cl];"
+            f"[nar][cold][br][cl]amix=inputs=4:duration=longest:normalize=0,"
+            f"apad=whole_dur={total_timeline_sec:.3f},atrim=0:{total_timeline_sec:.3f}[aout]"
+        )
+        subprocess.run(
+            [
+                "ffmpeg", "-y",
+                "-i", str(mixed_wav),
+                "-i", str(brand["cold_open_audio"]),
+                "-i", str(brand["brand_intro_audio"]),
+                "-i", str(brand["closing_audio"]),
+                "-filter_complex", audio_graph,
+                "-map", "[aout]", "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(full_timeline_raw),
+            ],
+            check=True,
+            capture_output=True,
+        )
+
         master_wav = out_dir / "_work" / "master_loudnorm.wav"
-        loudness = normalise_master_audio(mixed_wav, master_wav)
+        loudness = normalise_master_audio(full_timeline_raw, master_wav)
         loudness_cache.write_text(json.dumps(loudness, indent=2), encoding="utf-8")
 
         # Assemble primary master deliverable
@@ -484,42 +544,65 @@ def render_and_assemble_documentary(
         )
         tmp_720.replace(doc_720)
 
-    # Generate thumbnail from peak hero scene
+    # Generate thumbnail from Chapter 1 hero scene
     thumb_jpg = out_dir / "thumbnail.jpg"
-    seek_t = min(3.0, max(0.5, cursor * 0.15))
+    seek_t = round(intro_offset + min(3.0, max(0.5, cursor * 0.15)), 2)
     subprocess.run(
         ["ffmpeg", "-y", "-ss", f"{seek_t:.2f}", "-i", str(doc_1080 if doc_1080.exists() else master_mp4), "-frames:v", "1", "-q:v", "2", str(thumb_jpg)],
         check=True,
         capture_output=True,
     )
 
-    # Generate 30s and 60s trailers cleanly from master when duration permits
+    # Generate 30s and 60s trailers prepended with central 4.0s GT Intel brand sting
     trailers: dict[str, str] = {}
     trailer_src = doc_1080 if doc_1080.exists() else master_mp4
+    tr_w, tr_h = (1920, 1080) if doc_1080.exists() else (master_w, master_h)
+    from backend.agents.branding import _scale_cached_brand_clip, BRAND_TRAILER_4K
+    sting_clip = _scale_cached_brand_clip(BRAND_TRAILER_4K, tr_w, tr_h, fps, encoder)
     for tdur, tname in ((30, "trailer-30s.mp4"), (60, "trailer-60s.mp4")):
-        if cursor >= tdur:
+        if total_timeline_sec >= tdur:
             t_out = out_dir / tname
+            body_dur = max(5.0, tdur - 4.0)
             subprocess.run(
                 [
-                    "ffmpeg", "-y", "-i", str(trailer_src), "-t", str(tdur),
-                    "-c:v", "copy", "-c:a", "copy", "-movflags", "+faststart", str(t_out),
+                    "ffmpeg", "-y",
+                    "-i", str(sting_clip),
+                    "-ss", f"{intro_offset:.2f}", "-t", f"{body_dur:.2f}", "-i", str(trailer_src),
+                    "-filter_complex", "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]",
+                    "-map", "[v]", "-map", "[a]",
+                    "-c:v", encoder, "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+                    "-movflags", "+faststart", str(t_out),
                 ],
                 check=True,
                 capture_output=True,
             )
             trailers[tname] = str(t_out)
 
-    # Write SRT & WebVTT subtitles
+    # Write SRT & WebVTT subtitles aligned with intro_offset_sec
     srt_lines: list[str] = []
     vtt_lines: list[str] = ["WEBVTT", ""]
-    for idx, cue in enumerate(subtitle_cues, start=1):
+    shifted_cues = [
+        {
+            "start": round(cue["start"] + intro_offset, 3),
+            "end": round(cue["end"] + intro_offset, 3),
+            "text": cue["text"],
+        }
+        for cue in subtitle_cues
+    ]
+    for idx, cue in enumerate(shifted_cues, start=1):
         srt_lines.extend([str(idx), f"{_format_srt_time(cue['start'])} --> {_format_srt_time(cue['end'])}", cue["text"], ""])
         vtt_lines.extend([f"{_format_vtt_time(cue['start'])} --> {_format_vtt_time(cue['end'])}", cue["text"], ""])
     (out_dir / "subtitles.srt").write_text("\n".join(srt_lines), encoding="utf-8")
     (out_dir / "subtitles.vtt").write_text("\n".join(vtt_lines), encoding="utf-8")
 
-    # Write chapters.txt, transcript.md, storyboard.json, facts, sources, assets, credits, youtube-description.md
-    chap_lines = [f"{_format_chapter_time(ts)} {title}" for _, title, ts in chapters_seen]
+    # Write chapters.txt including Cold Open + Brand Introduction + Episode Chapters + Closing Credits
+    all_chapters = [
+        (0, "Cold Open & GT Intel Introduction", 0.0),
+        *[(cnum, ctitle, ts + intro_offset) for cnum, ctitle, ts in chapters_seen],
+        (99, "Credits & Independent Publication Notice", intro_offset + cursor),
+    ]
+    chap_lines = [f"{_format_chapter_time(ts)} {title}" for _, title, ts in all_chapters]
     (out_dir / "chapters.txt").write_text("\n".join(chap_lines) + "\n", encoding="utf-8")
 
     md_lines = [f"# {script['title']}", f"*Series: {script['series']} — Episode {script['episode_number']:03d}*", ""]
@@ -532,12 +615,6 @@ def render_and_assemble_documentary(
     (out_dir / "transcript.md").write_text("\n".join(md_lines), encoding="utf-8")
     (out_dir / "storyboard.json").write_text(json.dumps(storyboard, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    with get_conn(db_path) as conn:
-        from backend.core.db import rows_to_dicts
-        facts = rows_to_dicts(conn.execute("SELECT * FROM technical_facts WHERE variant_slug = ?", (job["variant_slug"],)).fetchall())
-        sources = rows_to_dicts(conn.execute("SELECT * FROM sources WHERE variant_slug = ?", (job["variant_slug"],)).fetchall())
-        assets = rows_to_dicts(conn.execute("SELECT * FROM assets WHERE variant_slug = ?", (job["variant_slug"],)).fetchall())
-
     (out_dir / "technical-facts.json").write_text(json.dumps(facts, indent=2, ensure_ascii=False), encoding="utf-8")
     (out_dir / "source-register.json").write_text(json.dumps(sources, indent=2, ensure_ascii=False), encoding="utf-8")
     (out_dir / "asset-manifest.json").write_text(json.dumps(assets, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -545,8 +622,8 @@ def render_and_assemble_documentary(
     credits = [
         f"{script['title']} — Source & Media Credits",
         "=" * 64,
-        "Independent documentary produced by GT Intel Studio (GT Intel Factory Archive).",
-        "Not an official Porsche publication or endorsed by Dr. Ing. h.c. F. Porsche AG.",
+        f"Series: {script['series']} — Episode {script['episode_number']:03d}",
+        brand["disclaimer"],
         "",
         "Primary Manufacturer Sources:",
     ]
@@ -555,25 +632,26 @@ def render_and_assemble_documentary(
     credits.append("\nMedia Assets Used:")
     used_ids = {aid for sc in storyboard["scenes"] for aid in sc.get("asset_ids", [])}
     for a in assets:
-        if a["asset_id"] in used_ids:
+        if a["asset_id"] in used_ids or a.get("asset_type") == "press_video_footage":
             credits.append(f"- [{a['asset_id']}] {a['original_filename']} ({a['width']}x{a['height']}) — {a['copyright_attribution']} — SHA256:{a['sha256'][:16]}")
     (out_dir / "credits.txt").write_text("\n".join(credits) + "\n", encoding="utf-8")
 
     yt_desc = [
         f"# {script['title']} | GT Intel Factory Archive Ep. {script['episode_number']:03d}",
         "",
-        "An independent, source-grounded engineering documentary examining the 2019 Porsche 718 Cayman GT4 (982).",
+        f"An independent, source-grounded engineering documentary examining the {job['model_year']} {variant['official_name']}.",
         "Every technical specification is cross-referenced directly against official Porsche AG press kits and technical specification sheets.",
+        brand["disclaimer"],
         "",
         "## Chapters",
         *chap_lines,
         "",
         "## Tags",
-        "Porsche 718 Cayman GT4, 982 GT4, Porsche GT Intel, 4.0 flat-six, naturally aspirated, automotive engineering documentary, Porsche Motorsport, Weissach",
+        f"{variant['official_name']}, {job['variant_slug']}, Porsche GT Intel, automotive engineering documentary, Porsche Motorsport, Weissach",
         "",
         "## Website Embed Metadata (JSON)",
         "```json",
-        json.dumps({"series": script["series"], "episode": script["episode_number"], "variant_slug": job["variant_slug"], "duration_sec": round(cursor, 1), "chapters": chap_lines}, indent=2),
+        json.dumps({"series": script["series"], "episode": script["episode_number"], "variant_slug": job["variant_slug"], "duration_sec": round(total_timeline_sec, 1), "intro_offset_sec": intro_offset, "chapters": chap_lines}, indent=2),
         "```",
     ]
     (out_dir / "youtube-description.md").write_text("\n".join(yt_desc) + "\n", encoding="utf-8")
@@ -585,7 +663,9 @@ def render_and_assemble_documentary(
         "video_1080p": str(doc_1080),
         "preview_720p": str(doc_720),
         "trailers": trailers,
-        "duration_sec": round(cursor, 2),
+        "duration_sec": round(total_timeline_sec, 2),
+        "intro_offset_sec": intro_offset,
+        "branding": brand,
         "loudness": loudness,
         "scenes_total": len(scene_renders),
         "scenes_cache_hits": cache_hits,

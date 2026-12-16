@@ -3956,5 +3956,26 @@
       "actual_duration_sec": 5.657
     }
   ],
-  "actual_total_duration_sec": 1124.632
+  "actual_total_duration_sec": 1158.632,
+  "intro_offset_sec": 24.0,
+  "branding": {
+    "episode_code": "001",
+    "has_authentic_engine_audio": true,
+    "cold_open_video": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/001-718-Cayman-GT4/_work/branding/cold_open_3840x2160.mp4",
+    "cold_open_audio": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/001-718-Cayman-GT4/_work/branding/cold_open_audio.wav",
+    "cold_open_dur": 9.0,
+    "brand_intro_video": "/home/antigravity/jw8289/GT-Intel-Studio/assets/branding/gt_intel_intro_4k.mp4",
+    "brand_intro_audio": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/001-718-Cayman-GT4/_work/branding/brand_intro_audio.wav",
+    "brand_intro_dur": 10.0,
+    "title_video": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/001-718-Cayman-GT4/_work/branding/title_card_3840x2160.mp4",
+    "title_audio": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/001-718-Cayman-GT4/_work/branding/title_card_audio.wav",
+    "title_dur": 5.0,
+    "closing_video": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/001-718-Cayman-GT4/_work/branding/closing_3840x2160.mp4",
+    "closing_audio": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/001-718-Cayman-GT4/_work/branding/closing_audio.wav",
+    "closing_dur": 10.0,
+    "trailer_sting_video": "/home/antigravity/jw8289/GT-Intel-Studio/assets/branding/gt_intel_trailer_sting_4k.mp4",
+    "trailer_sting_dur": 4.0,
+    "intro_offset_sec": 24.0,
+    "disclaimer": "Independent automotive engineering documentary produced by GT Intel Studio. Not an official Porsche publication or endorsed by Dr. Ing. h.c. F. Porsche AG or Porsche Cars GB."
+  }
 }

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -283,6 +284,35 @@ def run_archive_researcher(
                                     )
                                 elif abs_url.lower().endswith((".mp4", ".mov")):
                                     discovered_videos.append({"url": abs_url, "label": link_txt})
+                            for va in soup.find_all("a", class_=lambda c: c and "lightbox-video" in str(c)):
+                                raw_vurl = (va.get("data-url") or "").strip()
+                                vtitle = " ".join((va.get("data-title") or va.get_text(" ", strip=True)).split())
+                                low_vt = vtitle.lower()
+                                if any(kw in low_vt for kw in exclude_kw) and variant["short_name"].lower() not in low_vt:
+                                    continue
+                                if "newstv.porsche.com" in raw_vurl:
+                                    embed_en = raw_vurl.replace("/de/embed/", "/en/embed/")
+                                    try:
+                                        validate_source_url(embed_en)
+                                        ev_resp = client.get(embed_en, timeout=20.0)
+                                        if ev_resp.status_code == 200:
+                                            m_pl = re.search(r"playlist\s*=\s*'([A-Za-z0-9+/=]+)'", ev_resp.text)
+                                            if m_pl:
+                                                pl = json.loads(base64.b64decode(m_pl.group(1)).decode("utf-8"))
+                                                for item in pl if isinstance(pl, list) else [pl]:
+                                                    cdn = {c.get("quality"): c.get("url") for c in item.get("cdn", []) if c.get("url")}
+                                                    best_u = cdn.get("1080p") or cdn.get("720p") or cdn.get("original")
+                                                    if best_u:
+                                                        validate_source_url(best_u)
+                                                        discovered_videos.append({
+                                                            "url": best_u,
+                                                            "label": vtitle or item.get("headline", "Official Porsche Press Video"),
+                                                            "duration_sec": item.get("duration_seconds"),
+                                                            "publication_date": entry.get("publication_date"),
+                                                            "embed_id": str(item.get("id", "")),
+                                                        })
+                                    except Exception:
+                                        pass
 
                         for img in soup.find_all("img"):
                             src = img.get("src") or img.get("data-src")

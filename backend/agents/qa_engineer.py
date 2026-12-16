@@ -225,6 +225,14 @@ def run_adversarial_qa(
         if " ".join(first_words) not in srt_txt:
             _add("SUBTITLE_CONTENT_MISMATCH", "CRITICAL", storyboard["scenes"][0]["scene_id"], "video_renderer", "Subtitle cue missing opening narration.", {"expected_prefix": first_words})
 
+    # 6. Mandatory Brand Introduction, Disclaimer & Central Identity Check
+    branding_meta = storyboard.get("branding") or render_summary.get("branding") or {}
+    if not branding_meta.get("brand_intro_video") or not branding_meta.get("closing_video"):
+        _add("MISSING_CENTRAL_BRANDING", "CRITICAL", None, "video_renderer", "Mandatory GT Intel brand intro or closing credits sequence missing.", {})
+    credits_path = out_dir / "credits.txt"
+    if not credits_path.exists() or "Not an official Porsche publication" not in credits_path.read_text(encoding="utf-8", errors="ignore"):
+        _add("MISSING_INDEPENDENT_DISCLAIMER", "CRITICAL", None, "video_renderer", "Discreet independent publication disclaimer missing from credits.", {})
+
     # Persist findings in SQLite
     with get_conn(db_path) as conn:
         conn.execute("DELETE FROM qa_findings WHERE job_id = ?", (job_id,))

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="420" height="220">
+  <defs>
+    <linearGradient id="gtRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D61622"/>
+      <stop offset="100%" stop-color="#A80B14"/>
+    </linearGradient>
+    <filter id="gtDrop" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <!-- Bold slanted GT monogram matching reference 23da7958 -->
+  <g transform="skewX(-17) translate(55, 16)" filter="url(#gtDrop)">
+    <!-- G -->
+    <path fill="#F5F5F7" d="M 102 36 H 176 L 169 68 H 104 C 79 68 64 86 64 110 C 64 134 78 152 104 152 H 136 L 143 122 H 106 L 112 94 H 184 L 166 184 H 96 C 46 184 22 152 22 110 C 22 66 52 36 102 36 Z"/>
+    <!-- T -->
+    <path fill="#F5F5F7" d="M 198 36 H 346 L 339 68 H 284 L 259 184 H 217 L 242 68 H 191 Z"/>
+  </g>
+</svg>

@@ -49,3 +49,21 @@ def test_script_verifier_catches_missing_citations_and_pdk_leak():
     codes = {i["code"] for i in issues}
     assert "SCRIPT_MISSING_CITATION" in codes
     assert "TRANSMISSION_CONFLATION" in codes
+
+
+def test_central_branding_assets_and_permanent_episode_registry():
+    from backend.agents.branding import BRAND_INTRO_4K, BRAND_SONIC_10S, BRAND_SONIC_4S, BRAND_TRAILER_4K, load_brand_spec
+    from backend.core.config import get_permanent_episode_number
+
+    assert get_permanent_episode_number("982-718-cayman-gt4") == 1
+    assert get_permanent_episode_number("992-1-gt3") == 2
+    assert get_permanent_episode_number("981-cayman-gt4") == 3
+    assert get_permanent_episode_number("unlisted-future-gt") >= 23
+
+    spec = load_brand_spec()
+    assert "Not an official Porsche publication" in spec["disclaimer"]
+    assert BRAND_SONIC_10S.exists() and BRAND_SONIC_10S.stat().st_size > 100_000
+    assert BRAND_SONIC_4S.exists() and BRAND_SONIC_4S.stat().st_size > 50_000
+    assert BRAND_INTRO_4K.exists() and BRAND_INTRO_4K.stat().st_size > 100_000
+    assert BRAND_TRAILER_4K.exists() and BRAND_TRAILER_4K.stat().st_size > 50_000
+

@@ -48,5 +48,9 @@ output/GT-Intel-Factory-Archive/**/*.jpg
 # Playwright & test reports
 test-results/
 playwright-report/
+assets/branding/_tmp_*/
+assets/branding/*_*fps.mp4
+data/branding/
+frontend/next-env.d.ts
 .DS_Store
 Thumbs.db

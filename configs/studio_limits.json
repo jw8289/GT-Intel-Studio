@@ -13,6 +13,7 @@
   "max_single_download_mb": 500,
   "allowed_source_domains": [
     "newsroom.porsche.com",
+    "newstv.porsche.com",
     "christophorus.porsche.com",
     "press.porsche.co.uk",
     "media.porsche.com"

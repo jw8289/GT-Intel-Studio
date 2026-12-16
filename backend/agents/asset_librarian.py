@@ -257,6 +257,40 @@ def run_asset_librarian(
                 if res:
                     candidates.append(res)
 
+        # 2b. Download permitted press kit video footage & B-roll
+        vid_dir = SOURCES_DIR / variant_slug / "videos"
+        vid_dir.mkdir(parents=True, exist_ok=True)
+        for dv in manifest.get("discovered_videos", []):
+            vurl = dv.get("url", "")
+            if not vurl:
+                continue
+            try:
+                validate_source_url(vurl)
+            except Exception:
+                continue
+            embed_id = dv.get("embed_id") or sha256_text(vurl)[:10]
+            vdest = vid_dir / sanitise_filename(f"porsche_newstv_{embed_id}_1080p.mp4")
+            if not vdest.exists() or vdest.stat().st_size < 100_000:
+                tmp_v = vdest.with_suffix(".part")
+                try:
+                    with client.stream("GET", vurl, timeout=120.0) as vresp:
+                        vresp.raise_for_status()
+                        with tmp_v.open("wb") as vfh:
+                            for vch in vresp.iter_bytes(chunk_size=65536):
+                                vfh.write(vch)
+                    tmp_v.replace(vdest)
+                except Exception:
+                    tmp_v.unlink(missing_ok=True)
+                    continue
+            candidates.append(
+                {
+                    "path": vdest,
+                    "source_url": vurl,
+                    "context_label": f"official press footage {dv.get('label', '')}",
+                    "publication_date": dv.get("publication_date"),
+                }
+            )
+
     # 3. Extract embedded illustrations/photos from downloaded PDFs
     with get_conn(db_path) as conn:
         pdf_sources = rows_to_dicts(
@@ -286,6 +320,51 @@ def run_asset_librarian(
         if not p.exists():
             continue
         ext = p.suffix.lower()
+        if ext in (".mp4", ".mov"):
+            try:
+                pr = subprocess.run(
+                    ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,duration", "-of", "csv=p=0", str(p)],
+                    capture_output=True, text=True, check=False,
+                )
+                parts = [x for x in pr.stdout.strip().split(",") if x]
+                vw, vh = int(parts[0]), int(parts[1])
+                vdur = float(parts[2]) if len(parts) > 2 else 0.0
+            except Exception:
+                continue
+            digest = sha256_file(p)
+            records.append(
+                {
+                    "asset_id": f"ast-{digest[:12]}",
+                    "source_id": c.get("source_id"),
+                    "original_filename": p.name,
+                    "source_url": c["source_url"],
+                    "publication_date": c.get("publication_date"),
+                    "download_date": utcnow_iso(),
+                    "manufacturer": "Porsche",
+                    "model_slug": variant["model_slug"],
+                    "generation_code": variant["generation_code"],
+                    "variant_slug": variant_slug,
+                    "model_year": variant.get("production_start_yr"),
+                    "asset_type": "press_video_footage",
+                    "technical_subject": "launch_footage_engine_audio",
+                    "width": vw,
+                    "height": vh,
+                    "duration_sec": vdur,
+                    "copyright_attribution": "© Dr. Ing. h.c. F. Porsche AG",
+                    "permission_status": "verified_press_archive",
+                    "sha256": digest,
+                    "phash": None,
+                    "duplicate_of_asset_id": None,
+                    "relevant_chapters": json.dumps([1, 10]),
+                    "quality_score": 98.0,
+                    "original_path": str(p),
+                    "derived_path": str(p),
+                    "rejection_reason": None,
+                    "pixels": vw * vh,
+                }
+            )
+            continue
+
         if ext in (".jpg", ".jpeg", ".png", ".tif", ".tiff"):
             try:
                 w, h, ph, quality = _compute_image_metrics(p)
@@ -361,10 +440,15 @@ def run_asset_librarian(
                 rec["permission_status"] = "duplicate_superseded"
             else:
                 kept_verified.append(rec)
+        elif rec["permission_status"] == "verified_press_archive":
+            kept_verified.append(rec)
 
     # 5b. Create derived production copies only for non-duplicate verified assets
     for rec in kept_verified:
-        rec["derived_path"] = str(_make_derived_copy(Path(rec["original_path"]), derived_dir))
+        if rec["asset_type"] == "press_video_footage":
+            rec["derived_path"] = rec["original_path"]
+        else:
+            rec["derived_path"] = str(_make_derived_copy(Path(rec["original_path"]), derived_dir))
 
     # 6. Persist into SQLite assets table
     with get_conn(db_path) as conn:
