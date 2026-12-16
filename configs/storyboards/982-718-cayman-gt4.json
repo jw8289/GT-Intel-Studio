@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "variant": "982-718-cayman-gt4",
+  "status": "DRAFT",
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "Opening",
+      "target_seconds": 30,
+      "requirements": "Driving footage, engine sound, branding",
+      "scenes": []
+    },
+    {
+      "id": "ch2",
+      "title": "Origins",
+      "target_seconds": 90,
+      "requirements": "981 heritage, archive photographs",
+      "scenes": []
+    },
+    {
+      "id": "ch3",
+      "title": "Scottish launch",
+      "target_seconds": 90,
+      "requirements": "Knockhill, launch footage",
+      "scenes": []
+    },
+    {
+      "id": "ch4",
+      "title": "Design",
+      "target_seconds": 90,
+      "requirements": "Exterior and detail photography",
+      "scenes": []
+    },
+    {
+      "id": "ch5",
+      "title": "Engine",
+      "target_seconds": 180,
+      "requirements": "Engine diagrams, technical data",
+      "scenes": []
+    },
+    {
+      "id": "ch6",
+      "title": "Exhaust",
+      "target_seconds": 90,
+      "requirements": "Authentic exhaust recordings",
+      "scenes": []
+    },
+    {
+      "id": "ch7",
+      "title": "Transmission",
+      "target_seconds": 120,
+      "requirements": "Manual and PDK diagrams and footage",
+      "scenes": []
+    },
+    {
+      "id": "ch8",
+      "title": "Aerodynamics",
+      "target_seconds": 150,
+      "requirements": "Airflow diagrams, diffuser, wing",
+      "scenes": []
+    },
+    {
+      "id": "ch9",
+      "title": "Chassis",
+      "target_seconds": 150,
+      "requirements": "Suspension drawings, track footage",
+      "scenes": []
+    },
+    {
+      "id": "ch10",
+      "title": "Brakes",
+      "target_seconds": 90,
+      "requirements": "Brake detail and technical data",
+      "scenes": []
+    },
+    {
+      "id": "ch11",
+      "title": "Wheels and tyres",
+      "target_seconds": 60,
+      "requirements": "Wheel and tyre details",
+      "scenes": []
+    },
+    {
+      "id": "ch12",
+      "title": "Interior",
+      "target_seconds": 120,
+      "requirements": "Cockpit, seats, Clubsport",
+      "scenes": []
+    },
+    {
+      "id": "ch13",
+      "title": "Track performance",
+      "target_seconds": 120,
+      "requirements": "Track footage and verified figures",
+      "scenes": []
+    },
+    {
+      "id": "ch14",
+      "title": "UK specifications",
+      "target_seconds": 120,
+      "requirements": "UK price and option documents",
+      "scenes": []
+    },
+    {
+      "id": "ch15",
+      "title": "Closing",
+      "target_seconds": 30,
+      "requirements": "Branding and credits",
+      "scenes": []
+    }
+  ]
+}
