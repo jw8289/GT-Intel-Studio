@@ -144,8 +144,8 @@ def run_adversarial_qa(
             prev_asset = aid
 
     # 3. Required output package files check
+    target_res = job.get("target_resolution", "4k").lower()
     required_files = [
-        "documentary-1080p.mp4",
         "preview-720p.mp4",
         "thumbnail.jpg",
         "subtitles.srt",
@@ -159,7 +159,9 @@ def run_adversarial_qa(
         "credits.txt",
         "youtube-description.md",
     ]
-    if job.get("target_resolution", "4k").lower() == "4k":
+    if target_res in ("4k", "1080p"):
+        required_files.insert(0, "documentary-1080p.mp4")
+    if target_res == "4k":
         required_files.insert(0, "documentary-4k.mp4")
 
     for rf in required_files:
@@ -167,16 +169,36 @@ def run_adversarial_qa(
         if not p.exists() or p.stat().st_size == 0:
             _add("MISSING_OR_EMPTY_OUTPUT", "CRITICAL", None, "video_renderer", f"Required output file missing or empty: {rf}", {"path": str(p)})
 
-    # 4. Media & Loudness verification via FFprobe / FFmpeg
+    # 4. Media & Loudness verification via FFprobe / FFmpeg across all rendered deliverables
+    expected_dur = float(storyboard.get("actual_total_duration_sec") or render_summary.get("duration_sec") or 0.0)
+    for mp4_name in ("documentary-4k.mp4", "documentary-1080p.mp4", "preview-720p.mp4"):
+        mp4_p = out_dir / mp4_name
+        if not mp4_p.exists():
+            continue
+        p_info = _ffprobe_info(mp4_p)
+        p_streams = p_info.get("streams", [])
+        vs = [st for st in p_streams if st.get("codec_type") == "video"]
+        aus = [st for st in p_streams if st.get("codec_type") == "audio"]
+        if not vs or not aus:
+            _add("CORRUPT_MEDIA_STREAMS", "CRITICAL", None, "video_renderer", f"{mp4_name} missing video or audio stream.", {"file": mp4_name})
+            continue
+        v_dur = float(vs[0].get("duration") or 0.0)
+        a_dur = float(aus[0].get("duration") or 0.0)
+        if abs(v_dur - a_dur) > 1.5 or (expected_dur > 0 and abs(v_dur - expected_dur) > 2.5):
+            _add(
+                "VIDEO_AUDIO_DURATION_MISMATCH",
+                "CRITICAL",
+                None,
+                "video_renderer",
+                f"{mp4_name} video duration ({v_dur:.2f}s) does not match audio/storyboard duration ({a_dur:.2f}s / {expected_dur:.2f}s).",
+                {"file": mp4_name, "video_dur": v_dur, "audio_dur": a_dur, "expected_dur": expected_dur},
+            )
+
     master_path = Path(render_summary["master_video"])
-    if master_path.exists():
-        probe = _ffprobe_info(master_path)
-        streams = probe.get("streams", [])
-        v_streams = [st for st in streams if st.get("codec_type") == "video"]
-        a_streams = [st for st in streams if st.get("codec_type") == "audio"]
-        if not v_streams or not a_streams:
-            _add("CORRUPT_MEDIA_STREAMS", "CRITICAL", None, "video_renderer", "Master video missing video or audio stream.", {"probe": probe})
-        blacks, freezes = _detect_black_and_freeze(master_path)
+    preview_720 = out_dir / "preview-720p.mp4"
+    scan_path = preview_720 if (preview_720.exists() and master_path.exists() and preview_720.stat().st_mtime >= master_path.stat().st_mtime) else master_path
+    if scan_path.exists():
+        blacks, freezes = _detect_black_and_freeze(scan_path)
         if blacks:
             _add("BLACK_FRAMES_DETECTED", "CRITICAL", None, "video_renderer", f"Detected {len(blacks)} prolonged black-frame segment(s).", {"segments": blacks})
         if freezes:

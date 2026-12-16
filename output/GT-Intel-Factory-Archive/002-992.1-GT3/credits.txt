@@ -1,0 +1,26 @@
+Porsche 911 GT3 (992.1) — Engineering Documentary — Source & Media Credits
+================================================================
+Independent documentary produced by GT Intel Studio (GT Intel Factory Archive).
+Not an official Porsche publication or endorsed by Dr. Ing. h.c. F. Porsche AG.
+
+Primary Manufacturer Sources:
+- [src-7c2d33944c] The New Porsche 911 GT3 (992) Press Kit PDF (2021-02-17) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/dam/jcr:fb50dab0-0b3d-4b2d-b4d7-70e42fc381cf/PAG_992_GT3_EN_EmpCo-Discl.pdf
+- [src-4b2717f2f7] World Premiere Press Release — Porsche 911 GT3 (Type 992) (2021-02-17) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/dam/jcr:f9dec244-17ac-4565-a3e6-b8ad319f3f9f/210217_911_GT3_type992_World_Premiere_PR.pdf
+- [src-cb9184bcc7] Porsche 911 GT3 — Technical Fine-Tuning & Wind Tunnel Development (2021-04-07) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/en/2021/products/porsche-911-gt3-technical-fine-tuning-performance-enhancement-24111.html
+- [src-uk-msrp-992-1-gt3] Porsche Cars GB 2021 UK Launch Press Release — UK Base OTR Pricing (2021-02-16) — Porsche Cars GB 2021 UK Launch Press Release — urn:gt-intel:uk-msrp:992-1-gt3
+
+Media Assets Used:
+- [ast-04e77aff19c6] 574678e7_S21_0770_fine.jpeg (1935x1089) — © Dr. Ing. h.c. F. Porsche AG — SHA256:04e77aff19c662b4
+- [ast-724f38a5e95f] 7daca81d_S21_0769_fine.jpeg (1440x812) — © Dr. Ing. h.c. F. Porsche AG — SHA256:724f38a5e95f08a5
+- [ast-c5701a610ebe] 5d414961_S21_0771_fine.jpeg (1440x812) — © Dr. Ing. h.c. F. Porsche AG — SHA256:c5701a610ebe0509
+- [ast-752c35a652a8] 9f5e4c40_S21_0772_fine.jpeg (1440x812) — © Dr. Ing. h.c. F. Porsche AG — SHA256:752c35a652a8096e
+- [ast-3789547c8442] f8b2c8a1_S21_0767_fine.jpeg (1440x812) — © Dr. Ing. h.c. F. Porsche AG — SHA256:3789547c8442f5e4
+- [ast-f1fd61744962] 27c36557_S21_0768_fine.jpeg (1440x812) — © Dr. Ing. h.c. F. Porsche AG — SHA256:f1fd617449628b9b
+- [ast-41ac00e419c2] a3603a9c_S21_0773_fine.jpeg (1440x812) — © Dr. Ing. h.c. F. Porsche AG — SHA256:41ac00e419c27c34
+- [ast-485544392865] 04cecaa8_S21_0758_fine.jpeg (1440x812) — © Dr. Ing. h.c. F. Porsche AG — SHA256:48554439286546c4
+- [ast-524b063882cb] 5171d4b6_S21_0774_fine.jpeg (1440x812) — © Dr. Ing. h.c. F. Porsche AG — SHA256:524b063882cbc676
+- [ast-3c959bac73a0] c14717b0_S21_0763_fine.jpeg (1440x812) — © Dr. Ing. h.c. F. Porsche AG — SHA256:3c959bac73a0ade3
+- [ast-8a2f6813778b] 6368d6b6_S21_0761_fine.jpeg (1440x812) — © Dr. Ing. h.c. F. Porsche AG — SHA256:8a2f6813778b36f1
+- [ast-a13530f65365] 279b0505_S21_0764_fine.jpeg (1440x812) — © Dr. Ing. h.c. F. Porsche AG — SHA256:a13530f65365463c
+- [ast-82fd9eac3ebd] 4ecf75a5_S21_0762_fine.jpeg (1440x812) — © Dr. Ing. h.c. F. Porsche AG — SHA256:82fd9eac3ebd24a5
+- [ast-68068a4322fe] b428af8e_S21_0760_fine.jpeg (1440x812) — © Dr. Ing. h.c. F. Porsche AG — SHA256:68068a4322fefd4d

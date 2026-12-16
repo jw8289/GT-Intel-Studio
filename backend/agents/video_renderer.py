@@ -98,10 +98,32 @@ def render_single_scene(
         )
     )[:20]
 
+    import os, uuid
     cached_mp4 = SCENES_CACHE_DIR / f"{scene['scene_id']}_{width}x{height}_{scene_hash}.mp4"
     res_label = f"{width}x{height}"
 
-    if cached_mp4.exists() and cached_mp4.stat().st_size > 10_000:
+    def _is_valid_clip(p: Path, cache_marker: bool = False) -> bool:
+        if not p.exists() or p.stat().st_size <= 10_000:
+            return False
+        ok_marker = p.with_suffix(".ok")
+        if cache_marker and ok_marker.exists() and ok_marker.stat().st_mtime >= p.stat().st_mtime:
+            return True
+        chk = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,duration", "-of", "csv=p=0", str(p)],
+            capture_output=True, text=True, check=False,
+        )
+        if f"{width},{height}" not in chk.stdout:
+            return False
+        chk_stream = subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", str(p), "-c", "copy", "-f", "null", "-"],
+            capture_output=True, text=True, check=False,
+        )
+        valid = chk_stream.returncode == 0 and not chk_stream.stderr.strip()
+        if valid and cache_marker:
+            ok_marker.touch()
+        return valid
+
+    if _is_valid_clip(cached_mp4, cache_marker=True):
         with get_conn(db_path) as conn:
             conn.execute(
                 """
@@ -114,6 +136,8 @@ def render_single_scene(
                 (job_id, scene["scene_id"], scene_hash, res_label, fps, dur, str(cached_mp4), audio_info["wav_path"], utcnow_iso()),
             )
         return {"scene_id": scene["scene_id"], "video_path": str(cached_mp4), "cache_hit": True, "duration_sec": dur, "render_time_sec": 0.0}
+    if cached_mp4.exists():
+        cached_mp4.unlink(missing_ok=True)
 
     t0 = time.time()
     n_frames = max(25, int(round(dur * fps)))
@@ -196,10 +220,13 @@ def render_single_scene(
                 x_expr = "'iw/2-(iw/zoom/2)'"
                 y_expr = "'ih/2-(ih/zoom/2)'"
 
+            zp_w = 1920 if width >= 3840 else width
+            zp_h = 1080 if width >= 3840 else height
+            upscale_step = f",scale={width}:{height}:flags=bicubic" if width >= 3840 else ""
             filter_complex = (
-                f"[0:v]scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,"
-                f"crop={width}:{height},setsar=1,"
-                f"zoompan=z={z_expr}:x={x_expr}:y={y_expr}:d={n_frames}:s={width}x{height}:fps={fps}[bg];"
+                f"[0:v]scale={zp_w}:{zp_h}:force_original_aspect_ratio=increase:flags=lanczos,"
+                f"crop={zp_w}:{zp_h},setsar=1,"
+                f"zoompan=z={z_expr}:x={x_expr}:y={y_expr}:d={n_frames}:s={zp_w}x{zp_h}:fps={fps}{upscale_step}[bg];"
                 f"[1:v]scale={width}:{height}:flags=lanczos,setsar=1,loop=loop=-1:size=1:start=0,fps={fps},trim=duration={dur:.3f}[hud];"
                 f"[bg][hud]overlay=0:0:shortest=1,fade=t=in:st=0:d=0.35,fade=t=out:st={fade_out_st:.2f}:d=0.35,format=yuv420p[vout]"
             )
@@ -218,10 +245,14 @@ def render_single_scene(
             str(cached_mp4),
         ]
 
-    tmp_mp4 = cached_mp4.with_suffix(".tmp.mp4")
+    tmp_mp4 = cached_mp4.with_name(f"{cached_mp4.stem}.{os.getpid()}.{uuid.uuid4().hex[:6]}.tmp.mp4")
     cmd[-1] = str(tmp_mp4)
     subprocess.run(cmd, check=True, capture_output=True)
+    if not _is_valid_clip(tmp_mp4):
+        tmp_mp4.unlink(missing_ok=True)
+        raise RuntimeError(f"Rendered clip failed ffprobe integrity check: {tmp_mp4}")
     tmp_mp4.replace(cached_mp4)
+    cached_mp4.with_suffix(".ok").touch()
     dt = round(time.time() - t0, 3)
 
     with get_conn(db_path) as conn:
@@ -256,7 +287,7 @@ def render_and_assemble_documentary(
     fps = int(limits.get("default_fps", 25))
     hw = detect_hardware_capabilities()
     encoder = hw["selected_h264_encoder"]
-    workers = max(1, min(int(limits.get("max_concurrent_render_workers", 2)), hw["cpu_count"]))
+    workers = 1 if hw["cpu_count"] <= 2 else max(1, min(int(limits.get("max_concurrent_render_workers", 2)), hw["cpu_count"] // 2))
 
     target_res_key = job.get("target_resolution", "4k").lower()
     master_w, master_h = RESOLUTION_MAP.get(target_res_key, (3840, 2160))
@@ -331,82 +362,127 @@ def render_and_assemble_documentary(
             scene_renders[res["scene_id"]] = res
 
     # 4. Concatenate scene video tracks + mix subtle ambient underscore & loudnorm master audio
-    concat_txt = out_dir / "_work" / "concat.txt"
     ordered_clips = [scene_renders[sc["scene_id"]]["video_path"] for sc in storyboard["scenes"]]
-    concat_txt.write_text("\n".join(f"file '{p}'" for p in ordered_clips) + "\n", encoding="utf-8")
-
-    raw_video = out_dir / "_work" / "master_video_only.mp4"
-    subprocess.run(
-        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c:v", "copy", "-an", str(raw_video)],
-        check=True,
-        capture_output=True,
-    )
-
-    audio_concat_txt = out_dir / "_work" / "audio_concat.txt"
-    ordered_wavs = [audio_results[sc["scene_id"]]["wav_path"] for sc in storyboard["scenes"]]
-    audio_concat_txt.write_text("\n".join(f"file '{p}'" for p in ordered_wavs) + "\n", encoding="utf-8")
-    narration_wav = out_dir / "_work" / "narration_full.wav"
-    subprocess.run(
-        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(audio_concat_txt), "-c:a", "pcm_s16le", str(narration_wav)],
-        check=True,
-        capture_output=True,
-    )
-
-    bed_wav = out_dir / "_work" / "ambient_bed.wav"
-    generate_subtle_ambient_bed(max(1.0, cursor), bed_wav)
-    mixed_wav = out_dir / "_work" / "mixed_raw.wav"
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-i", str(narration_wav), "-i", str(bed_wav),
-            "-filter_complex", "[0:a][1:a]amix=inputs=2:duration=first:weights=1.0 0.25[aout]",
-            "-map", "[aout]", "-c:a", "pcm_s16le", str(mixed_wav),
-        ],
-        check=True,
-        capture_output=True,
-    )
-    master_wav = out_dir / "_work" / "master_loudnorm.wav"
-    loudness = normalise_master_audio(mixed_wav, master_wav)
-
-    # Assemble primary master deliverable
+    latest_clip_mtime = max(Path(p).stat().st_mtime for p in ordered_clips)
     master_name = "documentary-4k.mp4" if master_w >= 3840 else ("documentary-1080p.mp4" if master_w >= 1920 else "preview-720p.mp4")
     master_mp4 = out_dir / master_name
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-i", str(raw_video), "-i", str(master_wav),
-            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
-            "-movflags", "+faststart", str(master_mp4),
-        ],
-        check=True,
-        capture_output=True,
-    )
+
+    def _valid_derived(p: Path, target_w: int, min_mtime: float = 0.0) -> bool:
+        if not p.exists() or p.stat().st_size < 50_000:
+            return False
+        if min_mtime and p.stat().st_mtime < min_mtime:
+            return False
+        chk = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,duration", "-of", "csv=p=0", str(p)],
+            capture_output=True, text=True, check=False,
+        )
+        v_ok = a_ok = False
+        for line in chk.stdout.splitlines():
+            parts = [x for x in line.strip().split(",") if x]
+            if not parts:
+                continue
+            if "video" in parts:
+                try:
+                    w_val = int(next(x for x in parts if x.isdigit() and int(x) >= 640))
+                    d_val = float(parts[-1])
+                    v_ok = (w_val == target_w and abs(d_val - cursor) <= 2.5)
+                except (StopIteration, ValueError):
+                    v_ok = False
+            elif "audio" in parts:
+                try:
+                    d_val = float(parts[-1])
+                    a_ok = abs(d_val - cursor) <= 2.5
+                except ValueError:
+                    a_ok = False
+        return v_ok and a_ok
+
+    loudness_cache = out_dir / "_work" / "loudness.json"
+    if _valid_derived(master_mp4, master_w, latest_clip_mtime):
+        if loudness_cache.exists() and loudness_cache.stat().st_mtime >= master_mp4.stat().st_mtime:
+            loudness = json.loads(loudness_cache.read_text(encoding="utf-8"))
+        else:
+            loudness = measure_loudness(master_mp4)
+            loudness_cache.write_text(json.dumps(loudness, indent=2), encoding="utf-8")
+    else:
+        concat_txt = out_dir / "_work" / "concat.txt"
+        concat_txt.write_text("\n".join(f"file '{p}'" for p in ordered_clips) + "\n", encoding="utf-8")
+
+        raw_video = out_dir / "_work" / "master_video_only.mp4"
+        subprocess.run(
+            ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c:v", "copy", "-an", str(raw_video)],
+            check=True,
+            capture_output=True,
+        )
+
+        audio_concat_txt = out_dir / "_work" / "audio_concat.txt"
+        ordered_wavs = [audio_results[sc["scene_id"]]["wav_path"] for sc in storyboard["scenes"]]
+        audio_concat_txt.write_text("\n".join(f"file '{p}'" for p in ordered_wavs) + "\n", encoding="utf-8")
+        narration_wav = out_dir / "_work" / "narration_full.wav"
+        subprocess.run(
+            ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(audio_concat_txt), "-c:a", "pcm_s16le", str(narration_wav)],
+            check=True,
+            capture_output=True,
+        )
+
+        bed_wav = out_dir / "_work" / "ambient_bed.wav"
+        generate_subtle_ambient_bed(max(1.0, cursor), bed_wav)
+        mixed_wav = out_dir / "_work" / "mixed_raw.wav"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(narration_wav), "-i", str(bed_wav),
+                "-filter_complex", "[0:a][1:a]amix=inputs=2:duration=first:weights=1.0 0.25[aout]",
+                "-map", "[aout]", "-c:a", "pcm_s16le", str(mixed_wav),
+            ],
+            check=True,
+            capture_output=True,
+        )
+        master_wav = out_dir / "_work" / "master_loudnorm.wav"
+        loudness = normalise_master_audio(mixed_wav, master_wav)
+        loudness_cache.write_text(json.dumps(loudness, indent=2), encoding="utf-8")
+
+        # Assemble primary master deliverable
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(raw_video), "-i", str(master_wav),
+                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+                "-movflags", "+faststart", str(master_mp4),
+            ],
+            check=True,
+            capture_output=True,
+        )
 
     # Derive 4K / 1080p / 720p variants cleanly
     doc_4k = out_dir / "documentary-4k.mp4"
     doc_1080 = out_dir / "documentary-1080p.mp4"
     doc_720 = out_dir / "preview-720p.mp4"
 
-    if not doc_1080.exists() or master_w >= 3840:
+    if (not _valid_derived(doc_1080, 1920, master_mp4.stat().st_mtime)) and master_w >= 3840:
+        tmp_1080 = doc_1080.with_suffix(".tmp.mp4")
         subprocess.run(
             [
                 "ffmpeg", "-y", "-i", str(master_mp4),
-                "-vf", "scale=1920:1080:flags=lanczos",
-                "-c:v", encoder, "-preset", "superfast", "-crf", "19",
-                "-c:a", "copy", "-movflags", "+faststart", str(doc_1080),
+                "-vf", "scale=1920:1080:flags=fast_bilinear",
+                "-c:v", encoder, "-preset", "ultrafast", "-crf", "18",
+                "-c:a", "copy", "-movflags", "+faststart", str(tmp_1080),
             ],
             check=True,
             capture_output=True,
         )
-    if not doc_720.exists() or master_w >= 1920:
+        tmp_1080.replace(doc_1080)
+    if (not _valid_derived(doc_720, 1280, master_mp4.stat().st_mtime)) and master_w >= 1920:
+        src_720 = doc_1080 if doc_1080.exists() else master_mp4
+        tmp_720 = doc_720.with_suffix(".tmp.mp4")
         subprocess.run(
             [
-                "ffmpeg", "-y", "-i", str(doc_1080 if doc_1080.exists() else master_mp4),
-                "-vf", "scale=1280:720:flags=lanczos",
-                "-c:v", encoder, "-preset", "superfast", "-crf", "21",
-                "-c:a", "copy", "-movflags", "+faststart", str(doc_720),
+                "ffmpeg", "-y", "-i", str(src_720),
+                "-vf", "scale=1280:720:flags=fast_bilinear",
+                "-c:v", encoder, "-preset", "ultrafast", "-crf", "20",
+                "-c:a", "copy", "-movflags", "+faststart", str(tmp_720),
             ],
             check=True,
             capture_output=True,
         )
+        tmp_720.replace(doc_720)
 
     # Generate thumbnail from peak hero scene
     thumb_jpg = out_dir / "thumbnail.jpg"
@@ -419,12 +495,13 @@ def render_and_assemble_documentary(
 
     # Generate 30s and 60s trailers cleanly from master when duration permits
     trailers: dict[str, str] = {}
+    trailer_src = doc_1080 if doc_1080.exists() else master_mp4
     for tdur, tname in ((30, "trailer-30s.mp4"), (60, "trailer-60s.mp4")):
         if cursor >= tdur:
             t_out = out_dir / tname
             subprocess.run(
                 [
-                    "ffmpeg", "-y", "-i", str(doc_1080), "-t", str(tdur),
+                    "ffmpeg", "-y", "-i", str(trailer_src), "-t", str(tdur),
                     "-c:v", "copy", "-c:a", "copy", "-movflags", "+faststart", str(t_out),
                 ],
                 check=True,

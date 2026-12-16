@@ -75,6 +75,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "resume":
+        from backend.core.state_machine import recover_interrupted_jobs
+        recover_interrupted_jobs()
         res = execute_production_job(args.job_id)
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0

@@ -1,0 +1,73 @@
+{
+  "job_id": "job-72bf57e7d2",
+  "variant_slug": "992-1-gt3",
+  "title": "Porsche 911 GT3 (992.1) — Engineering Documentary",
+  "completed_at": "2026-12-16T00:27:41Z",
+  "total_elapsed_sec": 19.01,
+  "operating_cost_gbp": 0.0,
+  "api_calls_used": 0,
+  "hardware": {
+    "os": "Linux",
+    "os_release": "6.18.65",
+    "arch": "x86_64",
+    "cpu_count": 2,
+    "ffmpeg_available": true,
+    "ffprobe_available": true,
+    "pdfimages_available": true,
+    "espeak_available": true,
+    "hardware_accelerators": [],
+    "selected_h264_encoder": "libx264",
+    "selected_hevc_encoder": "libx265",
+    "software_fallback": "libx264"
+  },
+  "storage": {
+    "data_gb": 2.18,
+    "output_gb": 4.305,
+    "total_studio_gb": 6.485,
+    "max_disk_usage_gb": 40.0,
+    "host_free_gb": 76.79
+  },
+  "sources_registered": 4,
+  "assets_summary": {
+    "variant_slug": "992-1-gt3",
+    "total_discovered": 26,
+    "verified_usable": 18,
+    "duplicates_superseded": 4,
+    "rejected": 4
+  },
+  "facts_summary": {
+    "variant_slug": "992-1-gt3",
+    "facts_verified": 5,
+    "unverified_rules": [
+      "992_gt3_pasm_20mm"
+    ],
+    "conflicts_tracked": 0
+  },
+  "render_summary": {
+    "output_dir": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/002-992.1-GT3",
+    "master_video": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/002-992.1-GT3/preview-720p.mp4",
+    "video_1080p": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/002-992.1-GT3/documentary-1080p.mp4",
+    "preview_720p": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/002-992.1-GT3/preview-720p.mp4",
+    "trailers": {
+      "trailer-30s.mp4": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/002-992.1-GT3/trailer-30s.mp4",
+      "trailer-60s.mp4": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/002-992.1-GT3/trailer-60s.mp4"
+    },
+    "duration_sec": 195.83,
+    "loudness": {
+      "integrated_lufs": -14.0,
+      "true_peak_dbtp": -1.7
+    },
+    "scenes_total": 14,
+    "scenes_cache_hits": 14,
+    "encoder_used": "libx264"
+  },
+  "qa_summary": {
+    "passed": true,
+    "critical_count": 0,
+    "warning_count": 0,
+    "loudness": {
+      "integrated_lufs": -14.0,
+      "true_peak_dbtp": -1.7
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "job_id": "job-a9000062b1",
+  "variant_slug": "982-718-cayman-gt4",
+  "title": "Porsche 718 Cayman GT4 — The Complete Engineering Story",
+  "completed_at": "2026-12-16T00:21:39Z",
+  "total_elapsed_sec": 423.02,
+  "operating_cost_gbp": 0.0,
+  "api_calls_used": 0,
+  "hardware": {
+    "os": "Linux",
+    "os_release": "6.18.65",
+    "arch": "x86_64",
+    "cpu_count": 2,
+    "ffmpeg_available": true,
+    "ffprobe_available": true,
+    "pdfimages_available": true,
+    "espeak_available": true,
+    "hardware_accelerators": [],
+    "selected_h264_encoder": "libx264",
+    "selected_hevc_encoder": "libx265",
+    "software_fallback": "libx264"
+  },
+  "storage": {
+    "data_gb": 2.135,
+    "output_gb": 4.099,
+    "total_studio_gb": 6.234,
+    "max_disk_usage_gb": 40.0,
+    "host_free_gb": 77.04
+  },
+  "sources_registered": 16,
+  "assets_summary": {
+    "variant_slug": "982-718-cayman-gt4",
+    "total_discovered": 102,
+    "verified_usable": 17,
+    "duplicates_superseded": 6,
+    "rejected": 79
+  },
+  "facts_summary": {
+    "variant_slug": "982-718-cayman-gt4",
+    "facts_verified": 29,
+    "unverified_rules": [],
+    "conflicts_tracked": 2
+  },
+  "render_summary": {
+    "output_dir": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/001-718-Cayman-GT4",
+    "master_video": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/001-718-Cayman-GT4/documentary-4k.mp4",
+    "video_1080p": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/001-718-Cayman-GT4/documentary-1080p.mp4",
+    "preview_720p": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/001-718-Cayman-GT4/preview-720p.mp4",
+    "trailers": {
+      "trailer-30s.mp4": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/001-718-Cayman-GT4/trailer-30s.mp4",
+      "trailer-60s.mp4": "/home/antigravity/jw8289/GT-Intel-Studio/output/GT-Intel-Factory-Archive/001-718-Cayman-GT4/trailer-60s.mp4"
+    },
+    "duration_sec": 1124.63,
+    "loudness": {
+      "integrated_lufs": -14.1,
+      "true_peak_dbtp": -1.6
+    },
+    "scenes_total": 78,
+    "scenes_cache_hits": 78,
+    "encoder_used": "libx264"
+  },
+  "qa_summary": {
+    "passed": true,
+    "critical_count": 0,
+    "warning_count": 1,
+    "loudness": {
+      "integrated_lufs": -14.1,
+      "true_peak_dbtp": -1.6
+    }
+  }
+}

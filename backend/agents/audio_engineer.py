@@ -123,6 +123,15 @@ def generate_scene_narration(
 ) -> dict[str, Any]:
     """Build scene narration WAV with sentence caching, natural pauses, and stereo 48kHz PCM output."""
     out_wav.parent.mkdir(parents=True, exist_ok=True)
+    pdict_ver = load_pronunciation_dictionary().get("dictionary_version", "1")
+    scene_audio_key = sha256_text(f"{voice}|{speed:.3f}|{chapter_opening}|{pdict_ver}|{narration_text}")[:20]
+    meta_path = out_wav.with_suffix(".meta.json")
+    if out_wav.exists() and meta_path.exists():
+        import json
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        if meta.get("scene_audio_key") == scene_audio_key:
+            return meta
+
     sentences = split_sentences(narration_text)
     target_sr = 48000
     lead_silence = int((0.45 if chapter_opening else 0.25) * target_sr)
@@ -199,14 +208,18 @@ def generate_scene_narration(
     )
     tmp_raw.unlink(missing_ok=True)
     final_info = sf.info(str(out_wav))
-    return {
+    import json
+    result = {
         "scene_id": scene_id,
+        "scene_audio_key": scene_audio_key,
         "wav_path": str(out_wav),
         "duration_sec": round(float(final_info.duration), 3),
         "sentence_timings": sentence_timings,
         "sentence_count": len(sentences),
         "cache_hits": cache_hits,
     }
+    meta_path.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+    return result
 
 
 def generate_subtle_ambient_bed(duration_sec: float, out_wav: Path, sr: int = 48000) -> Path:
@@ -268,6 +281,7 @@ def measure_loudness(audio_path: Path) -> dict[str, float]:
             "-hide_banner",
             "-i",
             str(audio_path),
+            "-vn",
             "-af",
             "ebur128=peak=true",
             "-f",

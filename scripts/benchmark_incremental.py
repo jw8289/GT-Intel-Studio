@@ -17,6 +17,7 @@ def run_benchmark(variant_slug: str = "982-718-cayman-gt4", resolution: str = "7
         variant_slug=variant_slug,
         title="Benchmark Baseline Run",
         episode_number=98,
+        narrator_voice="bm_george",
         target_resolution=resolution,
         sequence_filter="engine_90s",
     )

@@ -1,0 +1,666 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Porsche 911 GT3 (992.1) — Engineering Documentary",
+  "series": "GT Intel Factory Archive",
+  "episode_number": 2,
+  "variant_slug": "992-1-gt3",
+  "total_scenes": 14,
+  "estimated_total_duration_sec": 168.9,
+  "scenes": [
+    {
+      "scene_id": "scn_01_001",
+      "chapter_number": 1,
+      "chapter_title": "Introduction and Development Origins",
+      "is_chapter_opening": true,
+      "start_sec": 0.0,
+      "end_sec": 11.426,
+      "estimated_duration_sec": 9.74,
+      "narration": "Turning to introduction and development origins on the Porsche 911 GT3 (992.1), the factory specification establishes clear engineering priorities.",
+      "paragraph_id": "ch01_p01",
+      "fact_ids": [
+        "fact-3d34e1f6f2"
+      ],
+      "source_ids": [
+        "src-4b2717f2f7"
+      ],
+      "source_citations": [
+        "World Premiere Press Release — Porsche 911 GT3 (Type 992) (p. 1)"
+      ],
+      "model_year": 2021,
+      "transmission_variant": "manual_6",
+      "technical_subject": "development",
+      "asset_ids": [
+        "ast-04e77aff19c6"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/574678e7_S21_0770_fine.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-724f38a5e95f",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/7daca81d_S21_0769_fine.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": "title_dossier",
+      "graphic_overlays": {
+        "show_chapter_plate": true,
+        "show_lower_third_citation": true,
+        "citation_text": "World Premiere Press Release — Porsche 911 GT3 (Type 992) (p. 1)",
+        "badge_text": "2021 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic title_dossier at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "fade_in_0.6s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 11.426
+    },
+    {
+      "scene_id": "scn_01_002",
+      "chapter_number": 1,
+      "chapter_title": "Introduction and Development Origins",
+      "is_chapter_opening": false,
+      "start_sec": 11.426,
+      "end_sec": 26.706,
+      "estimated_duration_sec": 12.53,
+      "narration": "Unveiled in February 2021, the 992-generation Porsche 911 GT3 transferred double-wishbone front axle kinematics and swan-neck rear aerodynamics directly from the 911 RSR race car.",
+      "paragraph_id": "ch01_p01",
+      "fact_ids": [
+        "fact-3d34e1f6f2"
+      ],
+      "source_ids": [
+        "src-4b2717f2f7"
+      ],
+      "source_citations": [
+        "World Premiere Press Release — Porsche 911 GT3 (Type 992) (p. 1)"
+      ],
+      "model_year": 2021,
+      "transmission_variant": "manual_6",
+      "technical_subject": "development",
+      "asset_ids": [
+        "ast-724f38a5e95f"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/7daca81d_S21_0769_fine.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-04e77aff19c6",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/574678e7_S21_0770_fine.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": null,
+      "graphic_overlays": {
+        "show_chapter_plate": false,
+        "show_lower_third_citation": true,
+        "citation_text": "World Premiere Press Release — Porsche 911 GT3 (Type 992) (p. 1)",
+        "badge_text": "2021 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic static_hold at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 15.28
+    },
+    {
+      "scene_id": "scn_02_003",
+      "chapter_number": 2,
+      "chapter_title": "Powertrain Architecture",
+      "is_chapter_opening": true,
+      "start_sec": 26.706,
+      "end_sec": 37.307,
+      "estimated_duration_sec": 8.81,
+      "narration": "Turning to powertrain architecture on the Porsche 911 GT3 (992.1), the factory specification establishes clear engineering priorities.",
+      "paragraph_id": "ch02_p01",
+      "fact_ids": [
+        "fact-e4cb7f7a9e"
+      ],
+      "source_ids": [
+        "src-7c2d33944c"
+      ],
+      "source_citations": [
+        "The New Porsche 911 GT3 (992) Press Kit PDF (p. 11)"
+      ],
+      "model_year": 2021,
+      "transmission_variant": "manual_6",
+      "technical_subject": "engine",
+      "asset_ids": [
+        "ast-c5701a610ebe"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/5d414961_S21_0771_fine.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-04e77aff19c6",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/574678e7_S21_0770_fine.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": "power_torque_curve",
+      "graphic_overlays": {
+        "show_chapter_plate": true,
+        "show_lower_third_citation": true,
+        "citation_text": "The New Porsche 911 GT3 (992) Press Kit PDF (p. 11)",
+        "badge_text": "2021 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic power_torque_curve at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 10.601
+    },
+    {
+      "scene_id": "scn_02_004",
+      "chapter_number": 2,
+      "chapter_title": "Powertrain Architecture",
+      "is_chapter_opening": false,
+      "start_sec": 37.307,
+      "end_sec": 56.776,
+      "estimated_duration_sec": 15.32,
+      "narration": "The 4.0-litre naturally aspirated flat-six produces 375 kW (510 PS) at 8,400 rpm, revs to 9,000 rpm, generates 470 Nm of torque and uses six individual throttle bodies alongside dry-sump lubrication.",
+      "paragraph_id": "ch02_p01",
+      "fact_ids": [
+        "fact-e4cb7f7a9e"
+      ],
+      "source_ids": [
+        "src-7c2d33944c"
+      ],
+      "source_citations": [
+        "The New Porsche 911 GT3 (992) Press Kit PDF (p. 11)"
+      ],
+      "model_year": 2021,
+      "transmission_variant": "manual_6",
+      "technical_subject": "engine",
+      "asset_ids": [
+        "ast-752c35a652a8"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/9f5e4c40_S21_0772_fine.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-04e77aff19c6",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/574678e7_S21_0770_fine.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": null,
+      "graphic_overlays": {
+        "show_chapter_plate": false,
+        "show_lower_third_citation": true,
+        "citation_text": "The New Porsche 911 GT3 (992) Press Kit PDF (p. 11)",
+        "badge_text": "2021 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic static_hold at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 19.469
+    },
+    {
+      "scene_id": "scn_03_005",
+      "chapter_number": 3,
+      "chapter_title": "Transmission and Drivetrain",
+      "is_chapter_opening": true,
+      "start_sec": 56.776,
+      "end_sec": 67.576,
+      "estimated_duration_sec": 9.27,
+      "narration": "Turning to transmission and drivetrain on the Porsche 911 GT3 (992.1), the factory specification establishes clear engineering priorities.",
+      "paragraph_id": "ch03_p01",
+      "fact_ids": [
+        "fact-f4be11bd14"
+      ],
+      "source_ids": [
+        "src-7c2d33944c"
+      ],
+      "source_citations": [
+        "The New Porsche 911 GT3 (992) Press Kit PDF (p. 7)"
+      ],
+      "model_year": 2021,
+      "transmission_variant": "manual_6",
+      "technical_subject": "transmission",
+      "asset_ids": [
+        "ast-3789547c8442"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/f8b2c8a1_S21_0767_fine.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-04e77aff19c6",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/574678e7_S21_0770_fine.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": "spec_comparison",
+      "graphic_overlays": {
+        "show_chapter_plate": true,
+        "show_lower_third_citation": true,
+        "citation_text": "The New Porsche 911 GT3 (992) Press Kit PDF (p. 7)",
+        "badge_text": "2021 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic spec_comparison at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 10.8
+    },
+    {
+      "scene_id": "scn_03_006",
+      "chapter_number": 3,
+      "chapter_title": "Transmission and Drivetrain",
+      "is_chapter_opening": false,
+      "start_sec": 67.576,
+      "end_sec": 84.876,
+      "estimated_duration_sec": 15.32,
+      "narration": "Offered with either a seven-speed PDK or a six-speed GT sports manual gearbox weighing 17 kg less, unladen weight stands at 1,418 kg with manual transmission and 1,435 kg with PDK.",
+      "paragraph_id": "ch03_p01",
+      "fact_ids": [
+        "fact-f4be11bd14"
+      ],
+      "source_ids": [
+        "src-7c2d33944c"
+      ],
+      "source_citations": [
+        "The New Porsche 911 GT3 (992) Press Kit PDF (p. 7)"
+      ],
+      "model_year": 2021,
+      "transmission_variant": "manual_6",
+      "technical_subject": "transmission",
+      "asset_ids": [
+        "ast-f1fd61744962"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/27c36557_S21_0768_fine.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-04e77aff19c6",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/574678e7_S21_0770_fine.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": null,
+      "graphic_overlays": {
+        "show_chapter_plate": false,
+        "show_lower_third_citation": true,
+        "citation_text": "The New Porsche 911 GT3 (992) Press Kit PDF (p. 7)",
+        "badge_text": "2021 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic static_hold at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 17.3
+    },
+    {
+      "scene_id": "scn_04_007",
+      "chapter_number": 4,
+      "chapter_title": "Aerodynamic Engineering",
+      "is_chapter_opening": true,
+      "start_sec": 84.876,
+      "end_sec": 95.852,
+      "estimated_duration_sec": 8.81,
+      "narration": "Turning to aerodynamic engineering on the Porsche 911 GT3 (992.1), the factory specification establishes clear engineering priorities.",
+      "paragraph_id": "ch04_p01",
+      "fact_ids": [
+        "fact-07f99bcb72"
+      ],
+      "source_ids": [
+        "src-cb9184bcc7"
+      ],
+      "source_citations": [
+        "Porsche 911 GT3 — Technical Fine-Tuning & Wind Tunnel Development"
+      ],
+      "model_year": 2021,
+      "transmission_variant": "manual_6",
+      "technical_subject": "aerodynamics",
+      "asset_ids": [
+        "ast-41ac00e419c2"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/a3603a9c_S21_0773_fine.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-04e77aff19c6",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/574678e7_S21_0770_fine.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": "airflow_schematic",
+      "graphic_overlays": {
+        "show_chapter_plate": true,
+        "show_lower_third_citation": true,
+        "citation_text": "Porsche 911 GT3 — Technical Fine-Tuning & Wind Tunnel Development",
+        "badge_text": "2021 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic airflow_schematic at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 10.976
+    },
+    {
+      "scene_id": "scn_04_008",
+      "chapter_number": 4,
+      "chapter_title": "Aerodynamic Engineering",
+      "is_chapter_opening": false,
+      "start_sec": 95.852,
+      "end_sec": 113.0,
+      "estimated_duration_sec": 18.11,
+      "narration": "With a four-position adjustable front diffuser and swan-neck rear wing, the 992 911 GT3 produces 50 per cent more downforce at 200 km/h in standard delivery trim and over 150 per cent more in maximum track configuration.",
+      "paragraph_id": "ch04_p01",
+      "fact_ids": [
+        "fact-07f99bcb72"
+      ],
+      "source_ids": [
+        "src-cb9184bcc7"
+      ],
+      "source_citations": [
+        "Porsche 911 GT3 — Technical Fine-Tuning & Wind Tunnel Development"
+      ],
+      "model_year": 2021,
+      "transmission_variant": "manual_6",
+      "technical_subject": "aerodynamics",
+      "asset_ids": [
+        "ast-485544392865"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/04cecaa8_S21_0758_fine.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-04e77aff19c6",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/574678e7_S21_0770_fine.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": null,
+      "graphic_overlays": {
+        "show_chapter_plate": false,
+        "show_lower_third_citation": true,
+        "citation_text": "Porsche 911 GT3 — Technical Fine-Tuning & Wind Tunnel Development",
+        "badge_text": "2021 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic static_hold at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 17.148
+    },
+    {
+      "scene_id": "scn_05_009",
+      "chapter_number": 5,
+      "chapter_title": "Chassis, Brakes and Dynamics",
+      "is_chapter_opening": true,
+      "start_sec": 113.0,
+      "end_sec": 123.898,
+      "estimated_duration_sec": 9.74,
+      "narration": "Turning to chassis, brakes and dynamics on the Porsche 911 GT3 (992.1), the factory specification establishes clear engineering priorities.",
+      "paragraph_id": "ch05_p01",
+      "fact_ids": [
+        "fact-07f99bcb72",
+        "fact-3d34e1f6f2",
+        "fact-e4cb7f7a9e"
+      ],
+      "source_ids": [
+        "src-4b2717f2f7",
+        "src-7c2d33944c",
+        "src-cb9184bcc7"
+      ],
+      "source_citations": [
+        "Porsche 911 GT3 — Technical Fine-Tuning & Wind Tunnel Development",
+        "The New Porsche 911 GT3 (992) Press Kit PDF (p. 11)",
+        "World Premiere Press Release — Porsche 911 GT3 (Type 992) (p. 1)"
+      ],
+      "model_year": 2021,
+      "transmission_variant": "manual_6",
+      "technical_subject": "aerodynamics",
+      "asset_ids": [
+        "ast-524b063882cb"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/5171d4b6_S21_0774_fine.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-04e77aff19c6",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/574678e7_S21_0770_fine.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": "brake_comparison",
+      "graphic_overlays": {
+        "show_chapter_plate": true,
+        "show_lower_third_citation": true,
+        "citation_text": "Porsche 911 GT3 — Technical Fine-Tuning & Wind Tunnel Development",
+        "badge_text": "2021 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic brake_comparison at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 10.898
+    },
+    {
+      "scene_id": "scn_05_010",
+      "chapter_number": 5,
+      "chapter_title": "Chassis, Brakes and Dynamics",
+      "is_chapter_opening": false,
+      "start_sec": 123.898,
+      "end_sec": 141.046,
+      "estimated_duration_sec": 18.11,
+      "narration": "With a four-position adjustable front diffuser and swan-neck rear wing, the 992 911 GT3 produces 50 per cent more downforce at 200 km/h in standard delivery trim and over 150 per cent more in maximum track configuration.",
+      "paragraph_id": "ch05_p01",
+      "fact_ids": [
+        "fact-07f99bcb72",
+        "fact-3d34e1f6f2",
+        "fact-e4cb7f7a9e"
+      ],
+      "source_ids": [
+        "src-4b2717f2f7",
+        "src-7c2d33944c",
+        "src-cb9184bcc7"
+      ],
+      "source_citations": [
+        "Porsche 911 GT3 — Technical Fine-Tuning & Wind Tunnel Development",
+        "The New Porsche 911 GT3 (992) Press Kit PDF (p. 11)",
+        "World Premiere Press Release — Porsche 911 GT3 (Type 992) (p. 1)"
+      ],
+      "model_year": 2021,
+      "transmission_variant": "manual_6",
+      "technical_subject": "aerodynamics",
+      "asset_ids": [
+        "ast-3c959bac73a0"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/c14717b0_S21_0763_fine.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-04e77aff19c6",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/574678e7_S21_0770_fine.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": null,
+      "graphic_overlays": {
+        "show_chapter_plate": false,
+        "show_lower_third_citation": true,
+        "citation_text": "Porsche 911 GT3 — Technical Fine-Tuning & Wind Tunnel Development",
+        "badge_text": "2021 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic static_hold at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 17.148
+    },
+    {
+      "scene_id": "scn_05_011",
+      "chapter_number": 5,
+      "chapter_title": "Chassis, Brakes and Dynamics",
+      "is_chapter_opening": false,
+      "start_sec": 141.046,
+      "end_sec": 156.326,
+      "estimated_duration_sec": 12.53,
+      "narration": "Unveiled in February 2021, the 992-generation Porsche 911 GT3 transferred double-wishbone front axle kinematics and swan-neck rear aerodynamics directly from the 911 RSR race car.",
+      "paragraph_id": "ch05_p01",
+      "fact_ids": [
+        "fact-07f99bcb72",
+        "fact-3d34e1f6f2",
+        "fact-e4cb7f7a9e"
+      ],
+      "source_ids": [
+        "src-4b2717f2f7",
+        "src-7c2d33944c",
+        "src-cb9184bcc7"
+      ],
+      "source_citations": [
+        "Porsche 911 GT3 — Technical Fine-Tuning & Wind Tunnel Development",
+        "The New Porsche 911 GT3 (992) Press Kit PDF (p. 11)",
+        "World Premiere Press Release — Porsche 911 GT3 (Type 992) (p. 1)"
+      ],
+      "model_year": 2021,
+      "transmission_variant": "manual_6",
+      "technical_subject": "aerodynamics",
+      "asset_ids": [
+        "ast-8a2f6813778b"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/6368d6b6_S21_0761_fine.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-04e77aff19c6",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/574678e7_S21_0770_fine.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": null,
+      "graphic_overlays": {
+        "show_chapter_plate": false,
+        "show_lower_third_citation": true,
+        "citation_text": "Porsche 911 GT3 — Technical Fine-Tuning & Wind Tunnel Development",
+        "badge_text": "2021 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic static_hold at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 15.28
+    },
+    {
+      "scene_id": "scn_05_012",
+      "chapter_number": 5,
+      "chapter_title": "Chassis, Brakes and Dynamics",
+      "is_chapter_opening": false,
+      "start_sec": 156.326,
+      "end_sec": 175.795,
+      "estimated_duration_sec": 15.32,
+      "narration": "The 4.0-litre naturally aspirated flat-six produces 375 kW (510 PS) at 8,400 rpm, revs to 9,000 rpm, generates 470 Nm of torque and uses six individual throttle bodies alongside dry-sump lubrication.",
+      "paragraph_id": "ch05_p01",
+      "fact_ids": [
+        "fact-07f99bcb72",
+        "fact-3d34e1f6f2",
+        "fact-e4cb7f7a9e"
+      ],
+      "source_ids": [
+        "src-4b2717f2f7",
+        "src-7c2d33944c",
+        "src-cb9184bcc7"
+      ],
+      "source_citations": [
+        "Porsche 911 GT3 — Technical Fine-Tuning & Wind Tunnel Development",
+        "The New Porsche 911 GT3 (992) Press Kit PDF (p. 11)",
+        "World Premiere Press Release — Porsche 911 GT3 (Type 992) (p. 1)"
+      ],
+      "model_year": 2021,
+      "transmission_variant": "manual_6",
+      "technical_subject": "aerodynamics",
+      "asset_ids": [
+        "ast-a13530f65365"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/279b0505_S21_0764_fine.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-04e77aff19c6",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/574678e7_S21_0770_fine.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": null,
+      "graphic_overlays": {
+        "show_chapter_plate": false,
+        "show_lower_third_citation": true,
+        "citation_text": "Porsche 911 GT3 — Technical Fine-Tuning & Wind Tunnel Development",
+        "badge_text": "2021 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic static_hold at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 19.469
+    },
+    {
+      "scene_id": "scn_06_013",
+      "chapter_number": 6,
+      "chapter_title": "Specification and Conclusions",
+      "is_chapter_opening": true,
+      "start_sec": 175.795,
+      "end_sec": 186.919,
+      "estimated_duration_sec": 9.27,
+      "narration": "Turning to specification and conclusions on the Porsche 911 GT3 (992.1), the factory specification establishes clear engineering priorities.",
+      "paragraph_id": "ch06_p01",
+      "fact_ids": [
+        "fact-71d865c727"
+      ],
+      "source_ids": [
+        "src-uk-msrp-992-1-gt3"
+      ],
+      "source_citations": [
+        "Porsche Cars GB 2021 UK Launch Press Release"
+      ],
+      "model_year": 2021,
+      "transmission_variant": "manual_6",
+      "technical_subject": "interior_options_pricing",
+      "asset_ids": [
+        "ast-82fd9eac3ebd"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/4ecf75a5_S21_0762_fine.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-04e77aff19c6",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/574678e7_S21_0770_fine.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": "spec_summary",
+      "graphic_overlays": {
+        "show_chapter_plate": true,
+        "show_lower_third_citation": true,
+        "citation_text": "Porsche Cars GB 2021 UK Launch Press Release",
+        "badge_text": "2021 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic spec_summary at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 11.124
+    },
+    {
+      "scene_id": "scn_06_014",
+      "chapter_number": 6,
+      "chapter_title": "Specification and Conclusions",
+      "is_chapter_opening": false,
+      "start_sec": 186.919,
+      "end_sec": 195.835,
+      "estimated_duration_sec": 6.02,
+      "narration": "Original UK base On-The-Road (OTR) retail price at launch was £127,820.",
+      "paragraph_id": "ch06_p01",
+      "fact_ids": [
+        "fact-71d865c727"
+      ],
+      "source_ids": [
+        "src-uk-msrp-992-1-gt3"
+      ],
+      "source_citations": [
+        "Porsche Cars GB 2021 UK Launch Press Release"
+      ],
+      "model_year": 2021,
+      "transmission_variant": "manual_6",
+      "technical_subject": "interior_options_pricing",
+      "asset_ids": [
+        "ast-68068a4322fe"
+      ],
+      "asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/b428af8e_S21_0760_fine.png",
+      "asset_type": "engineering_illustration",
+      "fallback_asset_id": "ast-04e77aff19c6",
+      "fallback_asset_path": "/home/antigravity/jw8289/GT-Intel-Studio/data/assets/derived/992-1-gt3/574678e7_S21_0770_fine.png",
+      "camera_movement": "static_hold",
+      "crop_framing": "center_16_9_fit",
+      "graphic_mode": null,
+      "graphic_overlays": {
+        "show_chapter_plate": false,
+        "show_lower_third_citation": true,
+        "citation_text": "Porsche Cars GB 2021 UK Launch Press Release",
+        "badge_text": "2021 · 6-SPEED MANUAL"
+      },
+      "technical_annotations": [],
+      "animation_instructions": "Deterministic static_hold at 25 fps; subtle fade transitions (0.4s)",
+      "transition": "crossfade_0.4s",
+      "audio_instructions": "British English narration (-14 LUFS master); subtle harmonic bed ducked -24 dB",
+      "caption_requirements": "Burn-in disabled on master; sidecar SRT + WebVTT aligned to exact sentence timings",
+      "actual_duration_sec": 8.916
+    }
+  ],
+  "actual_total_duration_sec": 195.835
+}

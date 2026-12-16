@@ -1,0 +1,40 @@
+Porsche 718 Cayman GT4 — The Complete Engineering Story — Source & Media Credits
+================================================================
+Independent documentary produced by GT Intel Studio (GT Intel Factory Archive).
+Not an official Porsche publication or endorsed by Dr. Ing. h.c. F. Porsche AG.
+
+Primary Manufacturer Sources:
+- [src-b4839e9188] Porsche 718 Spyder & 718 Cayman GT4 Press Kit Hub (July 2019) (2019-07-05) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/en/press-kits/718-spyder-cayman-gt4.html
+- [src-027a7a98b1] June 2019 Launch Press Release — Porsche 718 Spyder and 718 Cayman GT4 (2019-06-18) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/dam/jcr:d6a96dde-523e-40a5-8811-7404fd0e0c03/PI20190618e_New%20top%20sports%20cars%20with%20naturally%20aspirated%20engines%20The%20Porsche%20718%20Spyder%20and%20718%20Cayman%20GT4.pdf
+- [src-2c80183a42] Porsche 718 Spyder & 718 Cayman GT4 International Driving Event Press Kit (V6) (2019-07-05) — © Dr. Ing. h.c. F. Porsche AG — https://christophorus.porsche.com/dam/jcr:2ca101b9-8e3d-4d0e-a12a-d5acf8d5a329/PAG-718-spyder-cayman-gt4-Fahrveranstaltung_V6.pdf
+- [src-56af303c73] Technical Specifications — Porsche 718 Cayman GT4 (6-Speed Manual) (2019-07-05) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/dam/jcr:9d46f6de-fbb6-42d8-b474-7295ec4e7e96/PAG_718_Cayman_GT4_EN.pdf
+- [src-b74eb1bd05] Technical Specifications — Porsche 718 Cayman GT4 (7-Speed PDK Update) (2020-09-01) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/dam/jcr:c3c85a80-ec8c-4621-b26c-bd857871e973/PAG_718_Cayman_GT4_PDK_EN.pdf
+- [src-3bb8f2b66d] Porsche 718 Cayman GT4 Sports Cup Edition Announcement (Oct 2019) (2019-10-12) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/en/2019/products/porsche-718-cayman-gt4-sports-cup-edition-18892.html
+- [src-2ef583866c] Porsche Newsroom Press Kits Index (2019-07-12) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/en_US/media-resources/press-kits.html
+- [src-08fa21f000] Press Kit — Aerodynamics (2019-07-05) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/en/press-kits/718-spyder-cayman-gt4/aerodynamik.html
+- [src-142976eb26] Press Kit — Engine and performance (2019-07-05) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/en/press-kits/718-spyder-cayman-gt4/motor-und-performance.html
+- [src-74bdc2adc0] Press Kit — Chassis and control systems (2019-07-05) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/en/press-kits/718-spyder-cayman-gt4/fahrwerk-und-regelsysteme.html
+- [src-63a12bb661] Press Kit — Knockhill Racing Circuit (2019-07-05) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/en/press-kits/718-spyder-cayman-gt4/der-knockhill-racing-circuit.html
+- [src-aeffbbeafc] Press Kit — Highlights (2019-07-05) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/en/press-kits/718-spyder-cayman-gt4/highlights.html
+- [src-c3782249ad] Press Kit — Summary (2019-07-05) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/en/press-kits/718-spyder-cayman-gt4/kurzfassung.html
+- [src-316dce36a7] Press Kit — Body and interior (2019-07-05) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/en/press-kits/718-spyder-cayman-gt4/karosserie-und-innenraum.html
+- [src-0f634edbe8] Press Kit — Routes (2019-07-05) — © Dr. Ing. h.c. F. Porsche AG — https://newsroom.porsche.com/en/press-kits/718-spyder-cayman-gt4/routen.html
+- [src-uk-msrp-982-718-cayman-gt4] Porsche Cars GB 2019 UK Launch Press Release — UK Base OTR Pricing (2019-06-18) — Porsche Cars GB 2019 UK Launch Press Release — urn:gt-intel:uk-msrp:982-718-cayman-gt4
+
+Media Assets Used:
+- [ast-b20d9d500fb1] P19_0549_a3_rgb_42c6d208.jpg (5040x3787) — © Dr. Ing. h.c. F. Porsche AG — SHA256:b20d9d500fb1dde2
+- [ast-ce7a7a540bc9] P19_0551_a3_rgb_bc6efd3a.jpg (5040x3787) — © Dr. Ing. h.c. F. Porsche AG — SHA256:ce7a7a540bc90bac
+- [ast-9c5ada8af6f7] P19_0562_a3_rgb_dcea732b.jpg (5040x3787) — © Dr. Ing. h.c. F. Porsche AG — SHA256:9c5ada8af6f7f6b0
+- [ast-5c50f0c66296] P19_0550_a3_rgb_5d1fd3c8.jpg (5040x3600) — © Dr. Ing. h.c. F. Porsche AG — SHA256:5c50f0c66296aa68
+- [ast-706bf29c851b] P19_0440_a3_rgb_da332106.jpg (5040x3564) — © Dr. Ing. h.c. F. Porsche AG — SHA256:706bf29c851b8984
+- [ast-2224fb9c7e09] P19_0443_a3_rgb_27cd2015.jpg (5040x3564) — © Dr. Ing. h.c. F. Porsche AG — SHA256:2224fb9c7e094da3
+- [ast-09695e28bb6a] P19_0444_a3_rgb_2d7f6fb0.jpg (5040x3564) — © Dr. Ing. h.c. F. Porsche AG — SHA256:09695e28bb6ae360
+- [ast-ef27c45f0eaa] P19_0563_a3_rgb_a0db6852.jpg (5040x3564) — © Dr. Ing. h.c. F. Porsche AG — SHA256:ef27c45f0eaa02be
+- [ast-737774dad91c] P19_0565_a3_rgb_0786c40b.jpg (5040x3564) — © Dr. Ing. h.c. F. Porsche AG — SHA256:737774dad91cb216
+- [ast-f5f7aa2a4f6a] P19_0567_a3_rgb_a7d98e40.jpg (5040x3564) — © Dr. Ing. h.c. F. Porsche AG — SHA256:f5f7aa2a4f6aa2da
+- [ast-34147a4766fb] P19_0554_a3_rgb_df8d9bf7.jpg (5040x3216) — © Dr. Ing. h.c. F. Porsche AG — SHA256:34147a4766fbf919
+- [ast-84b79d656033] P19_0555_a3_rgb_4f08112d.jpg (5040x3215) — © Dr. Ing. h.c. F. Porsche AG — SHA256:84b79d6560332fd0
+- [ast-4b360a330c89] P19_0552_a3_rgb_2382bf24.jpg (5040x3148) — © Dr. Ing. h.c. F. Porsche AG — SHA256:4b360a330c892f27
+- [ast-8a7ba7caa12f] P19_0553_a3_rgb_25247d46.jpg (5040x3124) — © Dr. Ing. h.c. F. Porsche AG — SHA256:8a7ba7caa12f1504
+- [ast-303e5e71e822] 6409ad07_Nockhillcircuit.jpg (1935x1089) — © Dr. Ing. h.c. F. Porsche AG — SHA256:303e5e71e822c174
+- [ast-f24b29f90dba] a8456672_Highlights_CM20N3GOX0001_KV.jpg (1935x1089) — © Dr. Ing. h.c. F. Porsche AG — SHA256:f24b29f90dba7f74

@@ -1,0 +1,6 @@
+00:00 Introduction and Development Origins
+00:26 Powertrain Architecture
+00:56 Transmission and Drivetrain
+01:24 Aerodynamic Engineering
+01:53 Chassis, Brakes and Dynamics
+02:55 Specification and Conclusions
