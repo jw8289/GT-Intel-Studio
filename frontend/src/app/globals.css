@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+  --font-mono: var(--font-barlow-semi), var(--font-barlow), system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-barlow-semi), var(--font-barlow), system-ui, sans-serif; }
+code, pre, kbd, samp { font-family: ui-monospace, SFMono-Regular, monospace; }
+
 :root {
   --surface-canvas: #0c0c0e;
   --surface-elevated: #141418;
@@ -22,6 +30,7 @@ body {
 }
 
 .tabular-nums {
+  font-family: var(--font-barlow-semi), var(--font-barlow), system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 

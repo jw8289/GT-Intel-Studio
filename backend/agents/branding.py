@@ -15,13 +15,14 @@ from backend.core.config import (
     get_permanent_episode_number,
 )
 from backend.core.security import sha256_text
+from backend.core.typography import FONT_INST, TYPOGRAPHY_VERSION, font_face_css
 
 MASTER_REF_VIDEO = DATA_DIR / "branding" / "gemini_generated_video_23da7958.mp4"
 BRAND_SPEC_PATH = BRANDING_ASSETS_DIR / "gt_intel_brand_spec.json"
 BRAND_SONIC_10S = BRANDING_ASSETS_DIR / "gt_intel_sonic_10s.wav"
 BRAND_SONIC_4S = BRANDING_ASSETS_DIR / "gt_intel_sonic_4s.wav"
-BRAND_INTRO_4K = BRANDING_ASSETS_DIR / "gt_intel_intro_4k.mp4"
-BRAND_TRAILER_4K = BRANDING_ASSETS_DIR / "gt_intel_trailer_sting_4k.mp4"
+BRAND_INTRO_4K = BRANDING_ASSETS_DIR / f"gt_intel_intro_4k_{TYPOGRAPHY_VERSION}.mp4"
+BRAND_TRAILER_4K = BRANDING_ASSETS_DIR / f"gt_intel_trailer_sting_4k_{TYPOGRAPHY_VERSION}.mp4"
 
 
 def load_brand_spec() -> dict[str, Any]:
@@ -77,7 +78,7 @@ def _brand_animation_html(*, total_duration: float, is_trailer: bool) -> str:
     height: 1080px;
     overflow: hidden;
     background: #141618;
-    font-family: "Inter", "Liberation Sans", "DejaVu Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Barlow", sans-serif;
     color: #f5f5f7;
   }}
   .stage {{
@@ -149,6 +150,7 @@ def _brand_animation_html(*, total_duration: float, is_trailer: bool) -> str:
     will-change: transform, opacity;
   }}
   .brand-line {{
+    font-family: "Barlow Semi Condensed", "Barlow", sans-serif;
     font-size: 98px;
     line-height: 1.02;
     letter-spacing: 0.02em;
@@ -385,7 +387,7 @@ def _render_playwright_sequence(
 
     frames_dir.mkdir(parents=True, exist_ok=True)
     html_file = frames_dir / "scene.html"
-    html_file.write_text(html_str, encoding="utf-8")
+    html_file.write_text(html_str.replace("<style>", "<style>" + font_face_css(), 1), encoding="utf-8")
 
     total_frames = int(round(duration_sec * fps))
     with sync_playwright() as p:
@@ -396,6 +398,7 @@ def _render_playwright_sequence(
         )
         page = context.new_page()
         page.goto(html_file.as_uri(), wait_until="load")
+        page.evaluate("document.fonts.ready")
         for idx in range(total_frames):
             frame_png = frames_dir / f"f_{idx:05d}.png"
             if frame_png.exists() and frame_png.stat().st_size > 10_000:
@@ -450,7 +453,7 @@ def ensure_central_branding_assets(*, fps: int = 25, force: bool = False) -> dic
             fps=fps,
             audio_wav=sonic_10s,
             out_mp4=BRAND_INTRO_4K,
-            frames_dir=BRANDING_ASSETS_DIR / "_tmp_intro",
+            frames_dir=BRANDING_ASSETS_DIR / f"_tmp_intro_{TYPOGRAPHY_VERSION}",
         )
     if force or not _has_av_streams(BRAND_TRAILER_4K):
         _render_playwright_sequence(
@@ -459,7 +462,7 @@ def ensure_central_branding_assets(*, fps: int = 25, force: bool = False) -> dic
             fps=fps,
             audio_wav=sonic_4s,
             out_mp4=BRAND_TRAILER_4K,
-            frames_dir=BRANDING_ASSETS_DIR / "_tmp_trailer",
+            frames_dir=BRANDING_ASSETS_DIR / f"_tmp_trailer_{TYPOGRAPHY_VERSION}",
         )
     return {
         "brand_intro_4k": BRAND_INTRO_4K,
@@ -494,12 +497,13 @@ def _render_static_plate_playwright(html_str: str, out_png: Path) -> Path:
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     html_file = out_png.with_suffix(".html")
-    html_file.write_text(html_str, encoding="utf-8")
+    html_file.write_text(html_str.replace("<style>", "<style>" + font_face_css(), 1), encoding="utf-8")
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(viewport={"width": 1920, "height": 1080}, device_scale_factor=2)
         page = context.new_page()
         page.goto(html_file.as_uri(), wait_until="load")
+        page.evaluate("document.fonts.ready")
         page.screenshot(path=str(out_png), type="png")
         browser.close()
     html_file.unlink(missing_ok=True)
@@ -548,7 +552,7 @@ def prepare_episode_branding_sequences(
     cold_source_note = "ORIGINAL PORSCHE PRESS ARCHIVE"
     has_authentic_engine_audio = False
     cold_hash_file = cold_open_mp4.with_suffix(".hash")
-    cold_key = sha256_text(f"{ep_code}|{width}x{height}|{fps}|{cold_open_dur}|{video_assets[0]['asset_id'] if video_assets else (hero_photos[0]['asset_id'] if hero_photos else 'none')}")[:16]
+    cold_key = sha256_text(f"{TYPOGRAPHY_VERSION}|{ep_code}|{width}x{height}|{fps}|{cold_open_dur}|{video_assets[0]['asset_id'] if video_assets else (hero_photos[0]['asset_id'] if hero_photos else 'none')}")[:16]
     if video_assets:
         has_authentic_engine_audio = True
         v_asset = video_assets[0]
@@ -562,7 +566,7 @@ def prepare_episode_branding_sequences(
             vf = (
                 f"{scale_pad},"
                 f"drawbox=x=0:y=ih-78:w=iw:h=78:color=0x0c0c0e@0.72:t=fill,"
-                f"drawtext=text='{safe_overlay}':fontcolor=0xd0d4da:fontsize={max(16, int(width * 0.009))}:x={int(width * 0.03)}:y=h-48,"
+                f"drawtext=fontfile='{FONT_INST.as_posix()}':text='{safe_overlay}':fontcolor=0xd0d4da:fontsize={max(16, int(width * 0.009))}:x={int(width * 0.03)}:y=h-48,"
                 f"fade=t=in:st=0:d=0.45,fade=t=out:st={cold_open_dur - 0.5:.2f}:d=0.45"
             )
             subprocess.run(
@@ -598,7 +602,7 @@ def prepare_episode_branding_sequences(
                 f"scale={int(width*1.08)}:{int(height*1.08)}:force_original_aspect_ratio=increase,"
                 f"zoompan=z='min(1.06,1.0+0.06*on/{frames})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps={fps},"
                 f"drawbox=x=0:y=ih-78:w=iw:h=78:color=0x0c0c0e@0.72:t=fill,"
-                f"drawtext=text='{safe_overlay}':fontcolor=0xd0d4da:fontsize={max(16, int(width * 0.009))}:x={int(width * 0.03)}:y=h-48,"
+                f"drawtext=fontfile='{FONT_INST.as_posix()}':text='{safe_overlay}':fontcolor=0xd0d4da:fontsize={max(16, int(width * 0.009))}:x={int(width * 0.03)}:y=h-48,"
                 f"fade=t=in:st=0:d=0.45,fade=t=out:st={cold_open_dur - 0.5:.2f}:d=0.45"
             )
             subprocess.run(
@@ -637,7 +641,7 @@ def prepare_episode_branding_sequences(
     width: 1920px; height: 1080px; overflow: hidden;
     background: radial-gradient(ellipse 70% 65% at 50% 48%, #1d1f21 0%, #141618 65%, #0e1012 100%);
     color: #f5f5f7;
-    font-family: "Inter", "Liberation Sans", -apple-system, sans-serif;
+    font-family: "Barlow", sans-serif;
     display: flex; align-items: center; justify-content: center;
   }}
   .frame {{
@@ -647,7 +651,7 @@ def prepare_episode_branding_sequences(
     background: linear-gradient(90deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 85%);
   }}
   .eyebrow {{
-    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-family: "Barlow Semi Condensed", "Barlow", sans-serif;
     font-size: 22px; letter-spacing: 0.24em; text-transform: uppercase; color: #c0101a;
     margin-bottom: 20px;
   }}
@@ -655,6 +659,7 @@ def prepare_episode_branding_sequences(
     color: #9ba1a8; margin-left: 16px;
   }}
   h1 {{
+    font-family: "Barlow Semi Condensed", "Barlow", sans-serif;
     font-size: 74px; font-weight: 800; line-height: 1.08; letter-spacing: -0.015em;
     color: #f5f5f7; margin-bottom: 18px;
   }}
@@ -663,7 +668,7 @@ def prepare_episode_branding_sequences(
   }}
   .meta-bar {{
     padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.14);
-    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-family: "Barlow Semi Condensed", "Barlow", sans-serif;
     font-size: 20px; letter-spacing: 0.14em; color: #90969e;
   }}
 </style></head>
@@ -677,7 +682,7 @@ def prepare_episode_branding_sequences(
 </body></html>"""
     title_wav = out_brand_dir / "title_card_audio.wav"
     title_hash_file = title_mp4.with_suffix(".hash")
-    title_key = sha256_text(f"{title_html}|{width}x{height}|{fps}|{title_dur}")[:16]
+    title_key = sha256_text(f"{TYPOGRAPHY_VERSION}|{title_html}|{width}x{height}|{fps}|{title_dur}")[:16]
     if not (title_mp4.exists() and title_wav.exists() and title_hash_file.exists() and title_hash_file.read_text(encoding="utf-8") == title_key):
         _render_static_plate_playwright(title_html, title_png)
         subprocess.run(
@@ -712,7 +717,7 @@ def prepare_episode_branding_sequences(
     width: 1920px; height: 1080px; overflow: hidden;
     background: radial-gradient(ellipse 70% 65% at 50% 45%, #1f2120 0%, #151719 72%, #0e1012 100%);
     color: #f5f5f7;
-    font-family: "Inter", "Liberation Sans", -apple-system, sans-serif;
+    font-family: "Barlow", sans-serif;
     padding: 90px 130px;
     display: flex; flex-direction: column; justify-content: space-between;
   }}
@@ -733,7 +738,7 @@ def prepare_episode_branding_sequences(
   .subtag {{ font-size: 18px; color: #9ea4ac; margin-top: 6px; }}
   .credits-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin: 36px 0; }}
   .box h3 {{
-    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-family: "Barlow Semi Condensed", "Barlow", sans-serif;
     font-size: 17px; letter-spacing: 0.16em; text-transform: uppercase; color: #c0101a; margin-bottom: 12px;
   }}
   .box p {{ font-size: 21px; line-height: 1.55; color: #c8ced6; }}
@@ -744,7 +749,7 @@ def prepare_episode_branding_sequences(
     font-size: 19px; line-height: 1.5; color: #a7adb5;
   }}
   .ep-badge {{
-    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-family: "Barlow Semi Condensed", "Barlow", sans-serif;
     font-size: 18px; letter-spacing: 0.14em; color: #8c929a; margin-top: 18px;
   }}
 </style></head>
@@ -783,7 +788,7 @@ def prepare_episode_branding_sequences(
   </div>
 </body></html>"""
     closing_hash_file = closing_mp4.with_suffix(".hash")
-    closing_key = sha256_text(f"{closing_html}|{width}x{height}|{fps}|{closing_dur}")[:16]
+    closing_key = sha256_text(f"{TYPOGRAPHY_VERSION}|{closing_html}|{width}x{height}|{fps}|{closing_dur}")[:16]
     if not (closing_mp4.exists() and closing_wav.exists() and closing_hash_file.exists() and closing_hash_file.read_text(encoding="utf-8") == closing_key):
         _render_static_plate_playwright(closing_html, closing_png)
         subprocess.run(
