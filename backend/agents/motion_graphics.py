@@ -16,17 +16,13 @@ from PIL import Image, ImageDraw, ImageFont
 from backend.core.config import GRAPHICS_CACHE_DIR, load_visual_identity
 from backend.core.security import sha256_text
 
-FONT_SANS = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
-FONT_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
-FONT_MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
-FONT_MONO_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+from backend.core.typography import (FONT_SANS, FONT_BOLD, FONT_INST as FONT_MONO,
+                                     FONT_INST_BOLD as FONT_MONO_BOLD, FONT_DIR,
+                                     FACE_FILES, TYPOGRAPHY_VERSION)
 
 
-def _font(path: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    try:
-        return ImageFont.truetype(path, size)
-    except OSError:
-        return ImageFont.load_default()
+def _font(path: Path, size: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(path), size)
 
 
 def _scale_factor(width: int) -> float:
@@ -161,14 +157,18 @@ def render_hud_overlay(
     return out_png
 
 
+@matplotlib.rc_context(rc={"font.family": "Barlow"})
 def generate_power_torque_chart(width: int, height: int, out_dir: Path) -> tuple[Path, Path]:
     """Generate publication-grade 4K Power & Torque chart base + animated curve overlay PNG."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    base_png = out_dir / f"power_torque_base_{width}x{height}.png"
-    curve_png = out_dir / f"power_torque_curve_{width}x{height}.png"
+    base_png = out_dir / f"power_torque_base_{width}x{height}_{TYPOGRAPHY_VERSION}.png"
+    curve_png = out_dir / f"power_torque_curve_{width}x{height}_{TYPOGRAPHY_VERSION}.png"
     if base_png.exists() and curve_png.exists():
         return base_png, curve_png
 
+    from matplotlib import font_manager
+    for _, _, filename in FACE_FILES:
+        font_manager.fontManager.addfont(str(FONT_DIR / filename))
     dpi = 160
     fig_w, fig_h = width / dpi, height / dpi
     rpm = np.linspace(1500, 8000, 300)
@@ -375,7 +375,7 @@ def prepare_scene_graphics(
     """Generate and cache all graphic overlays or animated chart inputs for a storyboard scene."""
     GRAPHICS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
     key = sha256_text(
-        f"{scene['scene_id']}|{scene.get('graphic_mode')}|{scene.get('chapter_title')}|{scene.get('technical_annotations')}|{width}x{height}"
+        f"{TYPOGRAPHY_VERSION}|{scene['scene_id']}|{scene.get('graphic_mode')}|{scene.get('chapter_title')}|{scene.get('technical_annotations')}|{width}x{height}"
     )[:16]
     hud_png = GRAPHICS_CACHE_DIR / f"hud_{scene['scene_id']}_{key}.png"
     if not hud_png.exists():

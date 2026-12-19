@@ -20,11 +20,18 @@
     "tagline_grey": "#AEB4BC"
   },
   "durations_sec": {
-    "cold_open": 9.0,
-    "brand_intro": 10.0,
-    "trailer_sting": 4.0,
-    "episode_title": 5.0,
-    "closing_credits": 10.0
+    "cold_open": 9,
+    "brand_intro": 10,
+    "trailer_sting": 4,
+    "episode_title": 5,
+    "closing_credits": 10
   },
-  "locked_logo_sha256_note": "Central branding assets must remain identical across every episode; do not regenerate bespoke per-episode logos."
+  "locked_logo_sha256_note": "Central branding assets must remain identical across every episode; do not regenerate bespoke per-episode logos.",
+  "typography": {
+    "family": "Barlow",
+    "instrument_family": "Barlow Semi Condensed",
+    "version": "ptpa-barlow-v1",
+    "license": "SIL OFL 1.1",
+    "source": "https://github.com/google/fonts"
+  }
 }
